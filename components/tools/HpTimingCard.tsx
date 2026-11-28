@@ -1,0 +1,165 @@
+"use client";
+// 停药间隔参考：检测计划 + 正在服用的药 → 建议停药间隔与原因。
+// 规则表内置在页面代码里，计算在浏览器完成；选择只写入本机 localStorage。
+import { useEffect, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import {
+  buildHpTiming,
+  HDRUG_OPTIONS,
+  HPLAN_OPTIONS,
+  HP_SOURCE,
+  type HpOk,
+} from "@/lib/tools/hp-timing";
+import { Modal, ensureStorageAck, markStorageAck, readJson, removeKeys, saveJson } from "./shared";
+import { track } from "@/lib/track";
+
+const K_LAST = "gi:hp:last";
+
+export default function HpTimingCard({ s }: { s: UiStrings }) {
+  const [hplan, setHplan] = useState<string>("尿素呼气试验");
+  const [hdrug, setHdrug] = useState<string>("质子泵抑制剂");
+  const [r, setR] = useState<HpOk | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [cleared, setCleared] = useState(false);
+  const [ackOpen, setAckOpen] = useState(false);
+
+  useEffect(() => {
+    const last = readJson<{ hplan?: string; hdrug?: string } | null>(K_LAST, null);
+    if (last?.hplan) setHplan(last.hplan);
+    if (last?.hdrug) setHdrug(last.hdrug);
+  }, []);
+
+  function persist() {
+    if (!ensureStorageAck()) {
+      setAckOpen(true);
+      return;
+    }
+    saveJson(K_LAST, { hplan, hdrug });
+  }
+
+  function run(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setCleared(false);
+    track("task_start", { tool: "hp-timing" });
+    const res = buildHpTiming(hplan, hdrug);
+    if (!res.ok) {
+      setError(res.message);
+      setR(null);
+      return;
+    }
+    setError(null);
+    setR(res);
+    track("task_complete", { tool: "hp-timing" });
+    persist();
+  }
+
+  function confirmAck() {
+    markStorageAck();
+    setAckOpen(false);
+    saveJson(K_LAST, { hplan, hdrug });
+  }
+
+  function clearLocal() {
+    removeKeys(K_LAST);
+    setR(null);
+    setError(null);
+    setHplan("尿素呼气试验");
+    setHdrug("质子泵抑制剂");
+    setCleared(true);
+  }
+
+  const state = error ? "error" : r ? "success" : "empty";
+
+  return (
+    <>
+      <form data-tool="hp-timing" noValidate onSubmit={run}>
+        <div className="fields two">
+          <div className="field">
+            <label htmlFor="hp-hplan">{s.hp.planLabel}</label>
+            <select
+              id="hp-hplan"
+              name="hplan"
+              data-tool-input
+              value={hplan}
+              onChange={(e) => setHplan(e.target.value)}
+            >
+              <option value="">{s.hp.planPh}</option>
+              {HPLAN_OPTIONS.map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="hp-hdrug">{s.hp.drugLabel}</label>
+            <select
+              id="hp-hdrug"
+              name="hdrug"
+              data-tool-input
+              value={hdrug}
+              onChange={(e) => setHdrug(e.target.value)}
+            >
+              {HDRUG_OPTIONS.map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <button type="submit" className="btn-primary" data-tool-run="run-med">
+          {s.hp.run}
+        </button>
+        {!error && !r && !cleared ? <p className="hint">{s.hp.hint}</p> : null}
+        {cleared ? (
+          <p className="hint" role="status">
+            {s.hp.clearDone}
+          </p>
+        ) : null}
+      </form>
+      <div className="result-zone" data-tool-output data-state={state} aria-live="polite">
+        {error ? (
+          <p className="err" role="alert">
+            {error}
+          </p>
+        ) : null}
+        {r ? (
+          <div className="result">
+            <p className="plan-headline">
+              <span className="hp-interval">{r.interval}</span>
+              <span className="hp-drug">
+                {s.hp.drugLabel}：{r.drug}
+              </span>
+            </p>
+            <p className="hp-note">{r.intervalNote}</p>
+            {r.reasons.map((reason) => (
+              <p className="hp-note" key={reason}>
+                {reason}
+              </p>
+            ))}
+            <p className="plan-note">{r.planNote}</p>
+            <p className="src">
+              <strong>{s.hp.sourceTitle}：</strong>
+              <a href={HP_SOURCE.url} target="_blank" rel="noopener noreferrer">
+                {HP_SOURCE.name}
+              </a>{" "}
+              · {s.hp.updatedLabel} · {s.hp.doctorNote}
+            </p>
+            <p className="privacy">{s.hp.privacy}</p>
+            <button type="button" className="quiet" onClick={clearLocal}>
+              {s.hp.clear}
+            </button>
+          </div>
+        ) : null}
+      </div>
+      <Modal
+        open={ackOpen}
+        title={s.modal.storageTitle}
+        body={s.modal.storageBody}
+        okLabel={s.modal.storageOk}
+        onOk={confirmAck}
+      />
+    </>
+  );
+}

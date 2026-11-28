@@ -1,0 +1,16 @@
+{
+  "name": "胃肠道健康知识",
+  "short_name": "胃肠道健康知识",
+  "description": "何亮医师核准的胃肠健康科普与就医准备工具：检查倒计时与清肠清单、幽门螺杆菌停药间隔参考、排便日记与面诊摘要导出，纯浏览器本地运行，零隐私上传。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#143138",
+  "theme_color": "#143138",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

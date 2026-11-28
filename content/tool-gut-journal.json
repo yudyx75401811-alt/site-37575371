@@ -1,0 +1,199 @@
+{
+  "title": "胃肠道健康知识｜排便日记与布里斯托大便分类记录工具",
+  "description": "用布里斯托大便分类七型记录每日排便与饮食，生成排便日记统计，并一键导出可打印的面诊沟通摘要单。全部数据存于本机浏览器，免费使用。",
+  "h1": "排便日记与布里斯托大便分类记录工具",
+  "heroText": "这个页面帮您把「今天大便什么样、吃了什么」记成一份清楚的排便日记：按国际通用的布里斯托量表七型逐日记录，自动生成日记视图和统计，并在面诊前一键导出一张可打印、可存图片的《面诊沟通摘要单》。所有记录只存在您自己设备的浏览器里，不上传、不联网，工具免费使用。",
+  "ctas": [
+    {
+      "label": "开始记录排便日记",
+      "href": "/tools/gut-journal/",
+      "primary": true
+    },
+    {
+      "label": "了解免责声明与红旗警示",
+      "href": "/disclaimer/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "在这里记录与导出",
+      "body": "在下方工具中逐日记录饮食与排便：先选择当天进食情况，再对照七型分类选出最接近的一型，工具会保存到本机并生成日记视图与统计。需要面诊时，点导出即可得到一张《面诊沟通摘要单》，把记录时段、排便型别分布和饮食要点整理成医生能在几分钟内看完的一页。"
+    },
+    {
+      "id": "how-it-works",
+      "title": "布里斯托大便分类怎么选",
+      "body": "布里斯托大便分类由英国布里斯托皇家医院的 Lewis 和 Heaton 于 1997 年发表，把大便形状分成七型，是消化领域用于描述排便形态的通用参照。记录时对照下表选择当天最接近的一型即可，不必纠结措辞：",
+      "steps": [
+        {
+          "title": "第一步：逐日记录",
+          "body": "每天花一两分钟，记下当天的进食情况和排便型别。坚持记录一到两周，日记统计才更能反映规律，面诊时也更有参考价值。"
+        },
+        {
+          "title": "第二步：查看日记与统计",
+          "body": "工具把记录整理成结构化的日记视图，并统计各型出现的分布。您能一眼看到这段时间排便形态的整体走向，而不是凭印象回忆。"
+        },
+        {
+          "title": "第三步：导出面诊沟通摘要单",
+          "body": "面诊前点导出，得到一页可打印或保存为图片的《面诊沟通摘要单》，把记录时段、型别分布和饮食要点带到诊室。"
+        },
+        {
+          "title": "第四步：保管与清空",
+          "body": "记录只在本机浏览器里。换设备、换浏览器或清除浏览数据后记录不会跟随，需要时先导出再操作；不再使用时可用一键清空功能彻底删除本机记录。"
+        }
+      ],
+      "table": {
+        "caption": "布里斯托大便分类七型对照",
+        "columns": [
+          "型别",
+          "形态描述",
+          "一般提示"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "第 1 型",
+              "分散的坚硬颗粒，像坚果，排出费力",
+              "偏干硬，常见于水分和膳食纤维摄入不足"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-1",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          },
+          {
+            "cells": [
+              "第 2 型",
+              "腊肠状但表面凹凸结块",
+              "偏干硬，提示排便可能费劲"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-2",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          },
+          {
+            "cells": [
+              "第 3 型",
+              "腊肠状，表面有裂纹",
+              "较理想，排出顺畅"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-3",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          },
+          {
+            "cells": [
+              "第 4 型",
+              "腊肠或蛇状，表面光滑柔软",
+              "较理想，是教科书式的正常形态"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-4",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          },
+          {
+            "cells": [
+              "第 5 型",
+              "边缘清晰的柔软团块",
+              "偏软，缺一点成形"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-5",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          },
+          {
+            "cells": [
+              "第 6 型",
+              "边缘蓬松破碎的糊状便",
+              "偏稀，接近腹泻"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-6",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          },
+          {
+            "cells": [
+              "第 7 型",
+              "完全水状，无固体块",
+              "水样便，提示腹泻"
+            ],
+            "status": "working",
+            "recordKey": "bristol-type-7",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bristol_stool_scale"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "它能做什么、不能做什么",
+      "body": "这个工具是一份记录和沟通材料，不是诊断工具：它帮您把排便日记记得清楚、讲得清楚，不判断您是否患病，也不替代医生的问诊和检查。数据只存在您当前设备的浏览器本地存储中，本站服务器不收集任何健康信息；相应地，清除浏览数据、卸载浏览器或重装系统都会让记录丢失，重要记录请及时导出保存。摘要单上的统计只是您自己记录的汇总，面诊沟通时以医生对病史的判断为准。"
+    },
+    {
+      "id": "disclaimer",
+      "title": "免责声明与红旗警示",
+      "body": "本页工具仅供健康科普与就医准备参考，不构成医学诊断、处方或治疗建议，也不能用于个体病情判断；如有不适，请及时前往正规医院就诊。记录排便日记期间，若出现呕血、黑便、持续剧烈腹痛、不明原因消瘦或吞咽困难等情况，请立即线下急诊或消化科就诊，不要再等待日记记录完成。型别描述参考 Lewis 与 Heaton 1997 年发表的原始量表（[布里斯托量表原始文献来源](https://en.wikipedia.org/wiki/Bristol_stool_scale)），本页内容按上述来源更新日期 2026-11-28 核对。更多边界说明见[免责声明与急重症警示](/disclaimer/)页面。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "记录的排便日记会被上传吗？",
+      "answer": "不会。所有饮食与排便记录只保存在您设备浏览器的本地存储里，工具不联网、不上传，本站服务器不收集您的健康信息。相应地，清除浏览数据会删除这些记录，需要长期保留时请先导出摘要单。"
+    },
+    {
+      "question": "《面诊沟通摘要单》导出后怎么用？",
+      "answer": "导出后您可以打印或存成图片，面诊时直接拿给医生看，帮助医生快速了解这段时期的排便形态和饮食情况，减少口头回忆的遗漏，也便于医生对比用药或治疗调整前后的变化。"
+    },
+    {
+      "question": "第 5 型算正常吗？每次记的型别不一样怎么办？",
+      "answer": "型别本来就会随饮食、饮水和作息波动，同一人不同天记到不同型是常见的，重点看一段时间的整体分布而不是单次记录。如果长期固定偏干（1、2 型）或持续偏稀（6、7 型），把日记带到面诊时和医生讨论即可。"
+    },
+    {
+      "question": "这套工具收费吗？和其他几个工具是什么关系？",
+      "answer": "排便日记工具在浏览器本地运行，免费使用；站内也没有任何在线问诊或卖药的内容。如果还需要做胃肠镜检查前的倒计时和清肠饮食清单，或核对幽门螺杆菌检测前的停药间隔参考，可以分别使用本站的[胃肠镜检查倒计时与清肠饮食清单生成器](/tools/colonoscopy-prep/)和[停药间隔科普参考计算器](/tools/hp-med-timing/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "排便日记与布里斯托大便分类记录工具",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web",
+        "url": "https://weichangbaoweizhang.com/tools/gut-journal/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "在浏览器本地记录每日饮食与排便（布里斯托七型分类），生成日记视图与统计，并一键导出可打印的面诊沟通摘要单。"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "胃肠道健康知识",
+            "item": "https://weichangbaoweizhang.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "排便日记",
+            "item": "https://weichangbaoweizhang.com/tools/gut-journal/"
+          }
+        ]
+      }
+    ]
+  }
+}

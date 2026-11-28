@@ -1,0 +1,212 @@
+{
+  "title": "呼气试验前停药间隔科普参考计算器 | 胃肠道健康知识",
+  "description": "幽门螺杆菌呼气试验前停药间隔科普参考计算器：选择检测计划与当前用药，浏览器本地生成逐类停药时间参考与提醒说明，随结果标注指南来源与更新日期，数据不上传。",
+  "h1": "呼气试验前停药间隔参考计算器",
+  "heroText": "准备做幽门螺杆菌呼气试验，却不清楚抑酸药、抗生素要停多久才能不影响结果？这个计算器根据公开临床指南的间隔规则，在浏览器本地给出呼气试验前停药的逐类时间参考和一段可打印的提醒说明，结果随页标注指南来源与更新日期。全部计算只在你自己的设备上完成，任何输入都不会上传服务器，也不需要注册账号。想同时管理检查前的饮食安排，可以用[胃肠镜检查倒计时与清肠饮食清单生成器](/tools/colonoscopy-prep/)配合使用。",
+  "ctas": [
+    {
+      "label": "计算我的停药间隔参考",
+      "href": "/tools/hp-med-timing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "停药间隔怎么查",
+      "body": "在页面工具中选择计划使用的检测方式和当前正在服用的药物类别，工具会按内置的公开指南间隔规则表，计算从哪一天开始停药，并生成一段就医准备时可以出示的科普性提醒说明。如果还安排了胃镜或肠镜，[肠镜检查前准备](/tools/colonoscopy-prep/)由另一个工具逐日规划饮食与清肠。",
+      "items": [
+        {
+          "title": "结果附带来源",
+          "body": "每次生成结果时，工具会同时显示所用间隔规则的指南出处和更新日期，方便面诊时核对。"
+        }
+      ],
+      "table": {
+        "caption": "常见药物类别与呼气试验前停药间隔参考（依据 MedlinePlus 公开的检测准备说明：检测前两周至一个月内停用相关药物）",
+        "columns": [
+          "药物类别",
+          "停药间隔参考",
+          "原因说明"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "抗生素（如阿莫西林、克拉霉素）",
+              "约 4 周",
+              "抗菌药物会直接抑制或清除幽门螺杆菌，使活性检测出现假阴性"
+            ],
+            "status": "working",
+            "recordKey": "hp-antibiotic-4w",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/"
+          },
+          {
+            "cells": [
+              "铋剂（如枸橼酸铋钾）",
+              "约 4 周",
+              "铋剂同样抑制幽门螺杆菌活性，影响呼气试验与粪便抗原检测的准确性"
+            ],
+            "status": "working",
+            "recordKey": "hp-bismuth-4w",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/"
+          },
+          {
+            "cells": [
+              "质子泵抑制剂（如奥美拉唑、雷贝拉唑）",
+              "约 2 周",
+              "强抑酸药物改变胃内环境与细菌负荷，是假阴性结果的常见原因"
+            ],
+            "status": "working",
+            "recordKey": "hp-ppi-2w",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/"
+          },
+          {
+            "cells": [
+              "H2 受体拮抗剂（如法莫替丁）",
+              "约 2 周",
+              "抑酸强度低于质子泵抑制剂，多数检测准备说明建议提前数日至两周停用"
+            ],
+            "status": "working",
+            "recordKey": "hp-h2ra-2w",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/"
+          },
+          {
+            "cells": [
+              "血清抗体检测",
+              "通常无需停药",
+              "抽血查抗体不受近期用药影响，但不能区分现症感染与既往感染"
+            ],
+            "status": "working",
+            "recordKey": "hp-serology-none",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "四步得到停药参考",
+      "body": "从选检测到拿到可以带去医院的一页说明，只需要四步，全程不联网。",
+      "steps": [
+        {
+          "title": "第一步：选择检测方式",
+          "body": "勾选呼气试验（尿素呼气试验）或粪便抗原检测等活性检测，工具按不同方式的间隔规则分别计算。"
+        },
+        {
+          "title": "第二步：点选当前用药类别",
+          "body": "按说明书上的类别点选正在服用的抑酸药、抗生素或铋剂；不认识药物名称时，可以看药盒上的成分名，或把药品带去咨询药师。"
+        },
+        {
+          "title": "第三步：得到开始停药的日期",
+          "body": "工具按各项药物对应的间隔，倒推计算出建议开始停药的日期，并逐类列出参考天数。"
+        },
+        {
+          "title": "第四步：核对并带走说明",
+          "body": "结果下方附有指南来源与更新日期；呼气试验当天通常还需空腹数小时，请按检测机构的注意事项执行。"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "这份参考不包括什么",
+      "body": "工具只做科普性时间参考，以下边界请务必了解。",
+      "items": [
+        {
+          "title": "不是个体用药建议",
+          "body": "何时停药、能否停药取决于你的病情与处方，本工具不判断任何一种药物是否适合你停用，用药调整必须由接诊医生决定。"
+        },
+        {
+          "title": "区间因检测方式而异",
+          "body": "公开指南给出的停药窗口是一个范围（两周至一个月），不同检测机构的要求可能略有差异，以你预约机构的书面通知为准。"
+        },
+        {
+          "title": "抗体检测的局限",
+          "body": "血清抗体检测虽然无需提前停药，但结果无法区分现症感染与既往感染，多数指南不建议单独用它判断当前是否感染。"
+        },
+        {
+          "title": "数据只留在本机",
+          "body": "你的用药与检测计划只写入浏览器本地存储，清空浏览器数据即彻底删除，本站不收集任何医疗隐私。"
+        }
+      ]
+    },
+    {
+      "id": "disclaimer",
+      "title": "免责声明与红旗警示",
+      "body": "本页内容仅供健康科普与就医准备参考，不构成医学诊断、处方或治疗建议，也不能替代执业医师的当面判断。如有不适，请及时前往正规医院就诊。完整的[免责声明与急重症警示](/disclaimer/)单独成页。",
+      "items": [
+        {
+          "title": "红旗警示",
+          "body": "出现呕血或呕咖啡样物、黑便、持续剧烈腹痛、不明原因消瘦、吞咽困难等情况时，请立即前往急诊或消化科就诊，不要等待任何在线工具的结果。"
+        },
+        {
+          "title": "停药期间症状加重",
+          "body": "停用抑酸药物后反酸、胃痛可能短暂加重，这是常见现象；若症状明显影响生活，请提前联系开药的医生，不要自行恢复服药或改量。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "查完停药间隔，下一步做什么？",
+      "answer": "按参考日期开始停药，并在检测当天遵守空腹等注意事项。若想坚持记录每天的排便形态（可用国际通用的布里斯托大便分类）和饮食，为后续复查或面诊留下一手材料，可以用[排便日记与面诊沟通摘要单工具](/tools/gut-journal/)；更多背景可回到[胃肠道健康知识](/)首页浏览科普专栏。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "呼气试验前停药间隔科普参考计算器",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "胃肠道健康知识",
+          "url": "https://weichangbaoweizhang.com/"
+        }
+      },
+      {
+        "@type": "Article",
+        "headline": "呼气试验前停药间隔参考计算器",
+        "author": {
+          "@type": "Person",
+          "name": "何亮",
+          "jobTitle": "医师",
+          "description": "毕业于西南医科大学，曾进修于四川省人民医院"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "胃肠道健康知识",
+          "url": "https://weichangbaoweizhang.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "胃肠道健康知识",
+            "item": "https://weichangbaoweizhang.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "停药间隔参考",
+            "item": "https://weichangbaoweizhang.com/tools/hp-med-timing/"
+          }
+        ]
+      }
+    ]
+  }
+}

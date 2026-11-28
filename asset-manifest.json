@@ -1,0 +1,31 @@
+{
+  "available": [
+    "/images/contact-desk.png",
+    "/images/family-kitchen.png",
+    "/images/journal-morning-table.png",
+    "/images/lab-sample-tube.png",
+    "/images/prep-dayrail.png",
+    "/images/prep-list-hands.png",
+    "/images/prep-solution-jug.png",
+    "/images/soft-diet-bowl.png",
+    "/images/vision-manifest.json",
+    "/images/waiting-corridor.png",
+    "/images/entities/hp-antibiotic-4w.svg",
+    "/images/entities/hp-bismuth-4w.svg",
+    "/images/entities/hp-ppi-2w.svg",
+    "/images/entities/hp-h2ra-2w.svg",
+    "/images/entities/hp-serology-none.svg",
+    "/images/entities/bristol-type-1.svg",
+    "/images/entities/bristol-type-2.svg",
+    "/images/entities/bristol-type-3.svg",
+    "/images/entities/bristol-type-4.svg",
+    "/images/entities/bristol-type-5.svg",
+    "/images/entities/bristol-type-6.svg",
+    "/images/entities/bristol-type-7.svg",
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-profiles.svg",
+    "/images/entities/pricing-tools.svg",
+    "/images/entities/pricing-storage.svg"
+  ],
+  "missing": []
+}

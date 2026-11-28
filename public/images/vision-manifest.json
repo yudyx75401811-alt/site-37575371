@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T17:57:09.142Z",
+  "assets": {
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A brass tripod desk lamp in a dark room illuminates a yellow sticky note reading 'clean up! - mom'. A book and a pen lie on the white desk edge in the lower right.",
+      "subjectTags": [
+        "desk lamp",
+        "sticky note",
+        "pen",
+        "desk",
+        "low light",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "46ef7c76572eca56de129b1f9f7b7839"
+    },
+    "/images/family-kitchen.png": {
+      "path": "/images/family-kitchen.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of an adult's and a child's flour-dusted hands rolling dough together on a floured wooden kitchen table with wooden spoons and jars nearby.",
+      "subjectTags": [
+        "hands",
+        "child",
+        "baking",
+        "dough",
+        "kitchen",
+        "flour"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "e1ee904b6b8d80f145fa256f56b18e82"
+    },
+    "/images/journal-morning-table.png": {
+      "path": "/images/journal-morning-table.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of a white table with stacked notebooks, a spiral planner labeled 'DAILY - WEEKLY - MONTHLY', a pen holder with pencils, a tin of clips, and a bowl of cereal with milk.",
+      "subjectTags": [
+        "notebook",
+        "planner",
+        "breakfast",
+        "cereal",
+        "stationery",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "c88e1879f2ef271ee65d7d4d5bba2a09"
+    },
+    "/images/lab-sample-tube.png": {
+      "path": "/images/lab-sample-tube.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A white rack holding ten labeled glass sample tubes with pale liquid, standing on laboratory equipment; a blue centrifuge-like machine is blurred in the background.",
+      "subjectTags": [
+        "laboratory",
+        "sample tubes",
+        "rack",
+        "labels",
+        "analysis",
+        "medical"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "6aeef5a3cc38ace47838d8276ac3a9b1"
+    },
+    "/images/prep-dayrail.png": {
+      "path": "/images/prep-dayrail.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "俯拍白色圆桌，穿黄色毛衣的人一手拿勺子，面前一碗撒有南瓜子和绿叶的橙色浓汤，旁边一杯清水。",
+      "subjectTags": [
+        "餐桌",
+        "浓汤",
+        "勺子",
+        "水杯",
+        "手部特写"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "304f921e3f0e24a1da996ed13718d1a8"
+    },
+    "/images/prep-list-hands.png": {
+      "path": "/images/prep-list-hands.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "穿白T恤的人坐在木桌前，一手按住写字板上的表格清单，一手持笔书写，桌面有笔记本、键盘和文具，背景虚化。",
+      "subjectTags": [
+        "清单",
+        "书写",
+        "手部",
+        "写字板",
+        "桌面"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "144cabf088a5ffb817c830c960bb4fb9"
+    },
+    "/images/prep-solution-jug.png": {
+      "path": "/images/prep-solution-jug.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A transparent glass measuring cup filled with clear liquid, marked with ml graduations (100-500), sits on a white table beside a pour-over dripper and glass, with a blurred mustard-yellow seat in the",
+      "subjectTags": [
+        "measuring cup",
+        "glass",
+        "liquid",
+        "kitchen",
+        "table",
+        "pour-over"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "033cc5b5e8b5f598426136e2181ff09d"
+    },
+    "/images/soft-diet-bowl.png": {
+      "path": "/images/soft-diet-bowl.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "大理石台面上的俯拍餐食：一碗撒有鸡丝和葱花的白粥，上方一碗深色汤内含卤蛋和辣椒圈，置于木砧板上。",
+      "subjectTags": [
+        "白粥",
+        "鸡丝",
+        "卤蛋",
+        "汤",
+        "餐食",
+        "俯拍"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "328e5f3067da729bf0f80412a28be5cc"
+    },
+    "/images/waiting-corridor.png": {
+      "path": "/images/waiting-corridor.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "昏暗走廊尽头有明亮窗户，左侧靠墙一排黑色空座椅，地面铺瓷砖，两侧有房门，整体色调偏暗。",
+      "subjectTags": [
+        "走廊",
+        "空椅",
+        "候诊",
+        "室内",
+        "昏暗"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:57:09.142Z",
+      "sourceEtag": "b10ba7243ebd33daee7be9614fd2a3d8"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T17:57:09.142Z"
+  }
+}

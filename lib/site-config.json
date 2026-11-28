@@ -1,0 +1,2182 @@
+{
+  "title": "胃肠道健康知识：就医准备工具与循证科普",
+  "description": "何亮医师核准的胃肠健康科普与就医准备工具：检查倒计时与清肠清单、幽门螺杆菌停药间隔参考、排便日记与面诊摘要导出，纯浏览器本地运行，零隐私上传。",
+  "brandName": "胃肠道健康知识",
+  "domain": "weichangbaoweizhang.com",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "胃肠道健康知识 | 就医准备工具与循证科普",
+      "description": "胃肠道健康知识站：检查准备清单、停药间隔参考与排便日记三个工具在浏览器本地运行，免费、不上传个人健康信息。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3c6ee2f99aff1f924f5b4743637dd0b56f71f91dcbd5caf9df1a7de01fd61636",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:8c2d7b0ed81a83e7413d58c95e56953c44281b30631110e08cfdb3ddde706787",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/tools/colonoscopy-prep/",
+      "contentKey": "tool-colonoscopy-prep",
+      "title": "胃肠道健康知识：肠镜检查前准备与清肠饮食清单生成器",
+      "description": "输入检查日期与类型，本页工具在浏览器本地生成胃肠镜检查倒计时与逐日清肠饮食清单，免费、无需注册，数据只存在你自己的设备上，不上传服务器。",
+      "index": true,
+      "canonical": "/tools/colonoscopy-prep/",
+      "navLabel": "肠镜准备清单",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/tools/colonoscopy-prep/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7d7c9310a924a029b30430ef368d1f3d8e433159301f46f8b2934f33dd92f42b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9a2d00d010f917b14c952319c2ad6a1040053087628c25abec9bd1e1da303598",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/tools/hp-med-timing/",
+      "contentKey": "tool-hp-med-timing",
+      "title": "呼气试验前停药间隔科普参考计算器 | 胃肠道健康知识",
+      "description": "幽门螺杆菌呼气试验前停药间隔科普参考计算器：选择检测计划与当前用药，浏览器本地生成逐类停药时间参考与提醒说明，随结果标注指南来源与更新日期，数据不上传。",
+      "index": true,
+      "canonical": "/tools/hp-med-timing/",
+      "navLabel": "停药间隔参考",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/tools/hp-med-timing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d7f47e475f587000fcf0dcc0593b2bd9d2a804ae88481ec347db8af25395f9b4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:377e3f8559153eba9c29af14c504f1f1174d02c4c7606948db54a01c58be0a3b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/tools/gut-journal/",
+      "contentKey": "tool-gut-journal",
+      "title": "胃肠道健康知识｜排便日记与布里斯托大便分类记录工具",
+      "description": "用布里斯托大便分类七型记录每日排便与饮食，生成排便日记统计，并一键导出可打印的面诊沟通摘要单。全部数据存于本机浏览器，免费使用。",
+      "index": true,
+      "canonical": "/tools/gut-journal/",
+      "navLabel": "排便日记",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/tools/gut-journal/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e27ce81e832ae929b4070470a883188372acf276a224eda229e7c440bde9a972",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:caae6f15967c3cd7b95aa69fb71af359e220919041b423a66769484336e31cb1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "胃肠道健康知识定价：核心工具永久免费",
+      "description": "核心就医准备工具永久免费，纯浏览器本地运行。需要为最多 8 位家庭成员共同记录时，可选随访版：每月 $3.50 或每年 $35。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "定价",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6aac59e92dcf557729f1d4e8001100901461c1f6fbae62bd1e517fa285b9c52c",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:7e47a104bab66d92e10bc9e6c364abe3a2f95230b055da82d4c59364be238204",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/disclaimer/",
+      "contentKey": "disclaimer",
+      "title": "胃肠道健康知识：免责声明与急重症警示",
+      "description": "本站仅提供胃肠道健康科普与就医准备工具，不提供问诊、诊断或处方；呕血、黑便、持续剧烈腹痛等急重症请立即线下急诊就诊。",
+      "index": true,
+      "canonical": "/disclaimer/",
+      "navLabel": "免责声明",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/disclaimer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dddad1237929edaeb03a6b61847ebed056b6144393888aa0e59ddc12e117bf2f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ed1228ab9b850c5ab286e993ee00f28ab1c7b9e3572890cc2c7e3cb9ddec829e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "胃肠道健康知识联系与反馈：留言表单 — 联系本站",
+      "description": "向胃肠道健康知识留言反馈工具错误、内容建议或隐私请求。说明应包含的内容与回复时间。急重症请直接前往线下医院急诊。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0db1718be0a957052f2f8139f57bb7878ed2781e91a6588faf930754ac751044",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:202640288c2beec496a9962f450787cf06ebc628f292faefde50c2d593b0f4fc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "胃肠道健康知识隐私政策：数据只存你的浏览器 — 隐私承诺",
+      "description": "胃肠道健康知识的隐私承诺：健康记录与日记只保存在你自己的浏览器本地，不上传服务器；导出前有明文提示，可一键清空。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8e9ce9cdc32edd9e8a01a30b59c52263b138febd333c20420a4ac54b2ccd14c9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:78cc5431f281af73dbb939bc26e13743d18ccdfc53ddfba64deb7e8896257bd6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "胃肠道健康知识使用条款 — 免责声明",
+      "description": "使用胃肠道健康知识即表示同意本条款：本站仅供健康科普与就医准备参考，不构成医学诊断或治疗建议；付费条款与禁止用途见正文。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "使用条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "30d3abeaf2c9d955ad5f3fbc14bec6820a946dd00958eadd58fd3abf634d26ae",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:19ce919ae0f66ad72d2de9ad3bf2a1234228b6f512dad2443a2bf0d61e737464",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "定价",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "指南",
+      "items": [
+        {
+          "label": "肠镜准备清单",
+          "href": "/tools/colonoscopy-prep/"
+        },
+        {
+          "label": "停药间隔参考",
+          "href": "/tools/hp-med-timing/"
+        },
+        {
+          "label": "排便日记",
+          "href": "/tools/gut-journal/"
+        }
+      ]
+    }
+  ],
+  "navMore": [],
+  "design": {
+    "background": "#143138",
+    "surface": "#1b3a41",
+    "text": "#f2efe6",
+    "accent": "#e2a33c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "工具先行的双栏工作台：左窄栏是标题块，右宽栏是准备卡；首屏以下左右交替的图文带与一步一块的竖轨清单",
+    "navigationModel": "页眉左侧是方标与站名，中间是四个入口紧挨成一组，右侧是定价；联系与三份条款走页脚",
+    "heroComposition": "左 5 栏标题块与右 7 栏准备卡同顶边对齐；准备卡自带任务切换、字段、主按钮与结果轨，首屏不放任何图片",
+    "radiusFamily": "卡片 18px、输入与按钮 10px、任务切换与芯片 999px、日程轨圆点 50%",
+    "buttonGeometry": "实心琥珀、48px 高、10px 圆角、深墨字 700；次要动作是描边或带下划线的文字链（可点区 ≥24px）；全站只有",
+    "surfaceTreatment": "两级墨青阶（底 #143138、卡面 #1b3a41、警示带 #22474f）；静止元素不投阴影、不用渐变；层级靠明度阶",
+    "backgroundTexture": "无纹理；唯一的图形语言是结果里的竖排日程轨、它的小圆点与方标的三道递减横杠",
+    "dataDisplay": "天数与日期用等宽数字；对照表行间用留白不画横线，表头一行小字；手机上表格折成带标签的行卡",
+    "iconLanguage": "不用图标集：只有方标的三道递减横杠、6px 实心圆点与日程轨的刻度",
+    "sectionSequence": [
+      "answer",
+      "tools",
+      "redflag",
+      "usage",
+      "disclaimer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "生成后日程轨自下而上依次浮现（240ms，transform+opacity，每格延迟 40ms）",
+      "主按钮按下下沉 2px 并加深底色",
+      "任务切换时面板 160ms 交叉淡入"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#143138",
+      "surface": "#1b3a41",
+      "text": "#f2efe6",
+      "accent": "#e2a33c",
+      "secondary": "#9ed7c8",
+      "gradient": {
+        "angle": 180,
+        "from": "#2d3f38",
+        "to": "#525339"
+      },
+      "font": "\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",system-ui,sans-serif",
+      "headingFont": "\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",system-ui,sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "h1 用冻结标题，桌面 clamp(28px,3.4vw,46px)、行高 1.3、balance，手机 clamp(1",
+      "tool": "一张准备卡：顶部三段任务切换（检查准备／停药间隔／排便日记）真的换面板，未激活面板 hidden；每个面板只有一条主路—",
+      "cards": "只做「一句标题＋一句正文」的条目，左对齐、无图标、无描边、无底色，组内间距小于组外。",
+      "steps": "一步一块：左侧竖轨上一个 6px 圆点，右侧标题与一句正文；序号用正文大小写「第 1 步」，不做零填充装饰。",
+      "media": "满栏横条或竖幅场景照，压暗去饱和到墨青一侧，无边框、不叠字、不加渐变蒙版。",
+      "table": "表头一行 13px 小字说明，行间用留白不用横线，天数与日期等宽右对齐；手机上折成带标签的行卡。",
+      "alert": "红旗警示整幅色带：surface-2 填充、左侧 4px 琥珀实边，标题 20px、正文 17px，不用红色块、不用图标",
+      "faq": "一问一答的折叠条目：问题 17px/600、答案 17px/400，不加分割线，间距靠留白。"
+    },
+    "aestheticDirection": "凌晨准备单：墨青的夜、琥珀的台灯、逐日向下的刻度轨",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.35
+      },
+      "displayFloorBoost": 1.25,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "把检查前的日子排成一张单子",
+      "lede": "填上检查日期与类型，你的清肠清单和倒计时就在浏览器里排好，免费、不上传。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "variant": "左栏文字块：h1 第 1 行、导语第 2 行、13px 小字第 3 行，与右侧准备卡同顶边；手机单列时 h1 在前、导语",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "h1 用冻结标题、最大字号、行高 1.3、balance；一句导语；一行 13px 小字；没有徽标行、没有按钮、不放照片",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "variant": "准备卡：顶部三段任务切换真切换面板，未激活面板 hidden，任一时刻只有一个面板的字段与一枚琥珀主按钮可见",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "emphasis": "lead",
+                  "capability": "prep-plan"
+                },
+                {
+                  "type": "tool",
+                  "capability": "hp-timing"
+                },
+                {
+                  "type": "tool",
+                  "capability": "gut-journal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/tools/colonoscopy-prep/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1、一句导语、一行本地运行小字"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "两行内的工具入口说明",
+                    "source": "tool",
+                    "emphasis": "quiet"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "本页预设：检查类型默认肠镜",
+                    "capability": "prep-plan"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖幅场景照，与左侧竖轨同高",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "alert",
+                    "variant": "红旗警示整幅色带",
+                    "source": "disclaimer",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "disclaimer",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/tools/hp-med-timing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1、一句导语、一行本地运行小字"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "tool",
+                    "emphasis": "quiet"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "本页预设：检测计划默认尿素呼气试验",
+                    "capability": "hp-timing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "五类药物的间隔对照表，行间不画横线",
+                    "source": "tool",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖幅场景照",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "alert",
+                    "variant": "红旗警示整幅色带",
+                    "source": "disclaimer",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "disclaimer",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/tools/gut-journal/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1、一句导语、一行本地运行小字"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "tool",
+                    "emphasis": "quiet"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "本页预设：型别默认未记录、日期为今天",
+                    "capability": "gut-journal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖幅场景照",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "布里斯托七型对照表，型号列等宽",
+                    "source": "how-it-works",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "alert",
+                    "variant": "红旗警示整幅色带",
+                    "source": "disclaimer",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "disclaimer",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1、一句导语；卡片上方的月付/年付切换默认月付"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "两张并列方案卡：免费版、随访版（推荐）；年付是切换后的价格视图，不是第三张卡",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "方案与计费周期对比，一处只出现一次",
+                    "source": "plans",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "trust"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "宽幅场景照",
+                    "source": "trust"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "计费、取消与退款的问答，与卡片不重复"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一句导语，左侧留出表单的对齐线"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "variant": "留言表单卡（平台 data-shipsite-contact：姓名、邮箱、留言与发送状态行）",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "response-time"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "宽幅场景照",
+                    "source": "response-time"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "local-storage"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "export"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "clear"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-tracking"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "questions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "service-scope"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "paid-terms"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "acceptable-use"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "liability"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/disclaimer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "scope"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "scope"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "redflag"
+                  },
+                  {
+                    "type": "alert",
+                    "variant": "红旗警示整幅色带",
+                    "source": "redflag",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "redflag"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "tools-boundary"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "tools-boundary"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "sources"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "sources"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "practice-info"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "practice-info"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "variant": "左栏文字块：h1 第 1 行、导语第 2 行、13px 小字第 3 行，与右侧准备卡同顶边；手机单列时 h1 在前、导语",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 用冻结标题、最大字号、行高 1.3、balance；一句导语；一行 13px 小字；没有徽标行、没有按钮、不放照片",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "variant": "准备卡：顶部三段任务切换真切换面板，未激活面板 hidden，任一时刻只有一个面板的字段与一枚琥珀主按钮可见",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "emphasis": "lead",
+                    "capability": "prep-plan"
+                  },
+                  {
+                    "type": "tool",
+                    "capability": "hp-timing"
+                  },
+                  {
+                    "type": "tool",
+                    "capability": "gut-journal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "prep-plan",
+      "title": "检查倒计时与清肠饮食清单",
+      "jtbd": "在访客输入检查日期与类型（胃镜/肠镜、普通/无痛）后，在浏览器本地生成检查倒计时与按日的清肠饮食清单（逐日列出进食、饮水与肠道准备事项），全部存于 localStorage，无任何网络请求。",
+      "inputs": [
+        {
+          "id": "pdate",
+          "kind": "text",
+          "label": "检查日期",
+          "placeholder": "如 2027-06-10",
+          "required": true
+        },
+        {
+          "id": "ptype",
+          "kind": "select",
+          "label": "检查类型",
+          "required": true,
+          "options": [
+            {
+              "value": "胃镜",
+              "label": "胃镜"
+            },
+            {
+              "value": "肠镜",
+              "label": "肠镜"
+            },
+            {
+              "value": "胃肠镜",
+              "label": "胃肠镜"
+            }
+          ]
+        },
+        {
+          "id": "panes",
+          "kind": "select",
+          "label": "麻醉方式",
+          "required": true,
+          "options": [
+            {
+              "value": "普通",
+              "label": "普通"
+            },
+            {
+              "value": "无痛",
+              "label": "无痛"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "检查倒计时与逐日准备清单",
+        "description": "顶部一行显示「距离检查还有 N 天」与所选类型（胃肠镜显示为「胃肠镜（胃镜与肠镜同日进行）」）；下面按天列出检查前第 7 天到检查当天的每一格：日期、进食安排、饮水要求、肠道准备事项，每格可勾选。固定规则：第 7–4 天正常饮食并每日饮水 1500–2000ml、避免带籽水果；第 3–2 天改少渣饮食（白粥、面条、蒸蛋、去皮鸡肉），第 2 天晚餐 18:00 前结束；第 1 天三餐流质、20:00"
+      },
+      "acceptance": [
+        {
+          "id": "ordinary-colonoscopy",
+          "given": {
+            "pdate": "2027-06-10",
+            "ptype": "肠镜",
+            "panes": "普通"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2027-06-10"
+            },
+            {
+              "kind": "contains",
+              "value": "少渣饮食"
+            },
+            {
+              "kind": "contains",
+              "value": "禁食"
+            },
+            {
+              "kind": "not-contains",
+              "value": "麻醉评估"
+            }
+          ]
+        },
+        {
+          "id": "sedated-gastroscopy",
+          "given": {
+            "pdate": "2027-06-10",
+            "ptype": "胃镜",
+            "panes": "无痛"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "麻醉评估"
+            },
+            {
+              "kind": "contains",
+              "value": "少渣饮食"
+            },
+            {
+              "kind": "contains",
+              "value": "距离检查还有"
+            }
+          ]
+        },
+        {
+          "id": "combined-exam",
+          "given": {
+            "pdate": "2027-12-01",
+            "ptype": "胃肠镜",
+            "panes": "无痛"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "胃镜与肠镜"
+            },
+            {
+              "kind": "contains",
+              "value": "麻醉评估"
+            },
+            {
+              "kind": "contains",
+              "value": "2027-12-01"
+            }
+          ]
+        },
+        {
+          "id": "missing-date",
+          "given": {
+            "pdate": "",
+            "ptype": "肠镜",
+            "panes": "普通"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请先选择检查日期"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "全部计算与保存在访客自己的浏览器里，写入 localStorage，不发任何网络请求。"
+    },
+    {
+      "id": "hp-timing",
+      "title": "幽门螺杆菌检测停药间隔科普参考",
+      "jtbd": "在访客选择当前用药与幽门螺杆菌检测计划后，依据内置公开指南间隔规则表在浏览器本地生成停药间隔科普性参考与提醒说明，随结果显示指南来源与更新日期，不做个体用药建议，无任何网络请求。",
+      "inputs": [
+        {
+          "id": "hplan",
+          "kind": "select",
+          "label": "检测计划",
+          "required": true,
+          "options": [
+            {
+              "value": "未安排",
+              "label": "未安排"
+            },
+            {
+              "value": "尿素呼气试验",
+              "label": "尿素呼气试验"
+            },
+            {
+              "value": "粪便抗原检测",
+              "label": "粪便抗原检测"
+            },
+            {
+              "value": "胃镜活检",
+              "label": "胃镜活检"
+            }
+          ]
+        },
+        {
+          "id": "hdrug",
+          "kind": "select",
+          "label": "目前正在服用的一类药",
+          "required": true,
+          "options": [
+            {
+              "value": "抗生素",
+              "label": "抗生素（如阿莫西林、克拉霉素）"
+            },
+            {
+              "value": "铋剂",
+              "label": "铋剂（如枸橼酸铋钾）"
+            },
+            {
+              "value": "质子泵抑制剂",
+              "label": "质子泵抑制剂（如奥美拉唑）"
+            },
+            {
+              "value": "H2 受体拮抗剂",
+              "label": "H2 受体拮抗剂（如法莫替丁）"
+            },
+            {
+              "value": "都没有",
+              "label": "以上都没有"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "停止间隔参考与提醒说明",
+        "description": "按所选药物给出一行参考间隔并在下方列出该类药物的原因说明：抗生素约 4 周、铋剂约 4 周、质子泵抑制剂约 2 周、H2 受体拮抗剂约 2 周；选择「都没有」时显示「按你选的这类情况，无需停药」；检测计划为「未安排」时提示先与医生确认检测安排。结果下方固定显示指南来源 MedlinePlus（H. pylori Tests）与更新日期 2026-11-28，并带一句「以开单医生意见为准，本工具不做"
+      },
+      "acceptance": [
+        {
+          "id": "ppi-breath-test",
+          "given": {
+            "hplan": "尿素呼气试验",
+            "hdrug": "质子泵抑制剂"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "约 2 周"
+            },
+            {
+              "kind": "contains",
+              "value": "质子泵抑制剂"
+            },
+            {
+              "kind": "contains",
+              "value": "MedlinePlus"
+            },
+            {
+              "kind": "contains",
+              "value": "2026-11-28"
+            }
+          ]
+        },
+        {
+          "id": "antibiotic-fecal",
+          "given": {
+            "hplan": "粪便抗原检测",
+            "hdrug": "抗生素"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "约 4 周"
+            },
+            {
+              "kind": "contains",
+              "value": "抗生素"
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "given": {
+            "hplan": "胃镜活检",
+            "hdrug": "都没有"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "无需停药"
+            }
+          ]
+        },
+        {
+          "id": "missing-plan",
+          "given": {
+            "hplan": "",
+            "hdrug": "抗生素"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请先选择检测计划"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "规则表内置在页面代码里，计算在浏览器完成，用药选择只写入本机 localStorage。"
+    },
+    {
+      "id": "gut-journal",
+      "title": "排便日记与面诊沟通摘要单",
+      "jtbd": "在浏览器本地记录每日饮食与排便（布里斯托七型分类），生成结构化日记视图与统计，并从日记与准备数据一键导出可打印/图片格式的面诊沟通摘要单，导出前弹本地隐私提示，无任何网络请求。",
+      "inputs": [
+        {
+          "id": "ddate",
+          "kind": "text",
+          "label": "记录日期",
+          "placeholder": "如 2027-01-05",
+          "required": true
+        },
+        {
+          "id": "dbr",
+          "kind": "select",
+          "label": "当天最接近的型别",
+          "required": true,
+          "options": [
+            {
+              "value": "未记录",
+              "label": "未记录"
+            },
+            {
+              "value": "1型：颗粒硬块",
+              "label": "1型：颗粒硬块"
+            },
+            {
+              "value": "2型：块状",
+              "label": "2型：块状"
+            },
+            {
+              "value": "3型：干裂条状",
+              "label": "3型：干裂条状"
+            },
+            {
+              "value": "4型：光滑条状",
+              "label": "4型：光滑条状"
+            },
+            {
+              "value": "5型：软团块",
+              "label": "5型：软团块"
+            },
+            {
+              "value": "6型：糊状",
+              "label": "6型：糊状"
+            },
+            {
+              "value": "7型：水样",
+              "label": "7型：水样"
+            }
+          ]
+        },
+        {
+          "id": "ddiet",
+          "kind": "text",
+          "label": "当天饮食",
+          "placeholder": "如：早餐粥、午餐米饭青菜",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "结构化日记与统计，以及可导出的面诊沟通摘要单",
+        "description": "日记视图逐行列出日期、型别与饮食；统计区给出「共 N 条记录」与型别分布（如「4型 1 条」）；导出按钮《面诊沟通摘要单》在导出前弹出本地隐私提示，导出内容含记录时段、型别分布与饮食要点。所有记录写入 localStorage。"
+      },
+      "acceptance": [
+        {
+          "id": "one-entry",
+          "given": {
+            "ddate": "2027-01-05",
+            "dbr": "4型：光滑条状",
+            "ddiet": "早餐粥、午餐米饭青菜"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2027-01-05"
+            },
+            {
+              "kind": "contains",
+              "value": "4型"
+            },
+            {
+              "kind": "contains",
+              "value": "早餐粥"
+            },
+            {
+              "kind": "contains",
+              "value": "共 1 条"
+            }
+          ]
+        },
+        {
+          "id": "watery-entry",
+          "given": {
+            "ddate": "2027-01-06",
+            "dbr": "7型：水样",
+            "ddiet": "外卖面条"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "7型"
+            },
+            {
+              "kind": "contains",
+              "value": "水样"
+            },
+            {
+              "kind": "contains",
+              "value": "共 1 条"
+            }
+          ]
+        },
+        {
+          "id": "missing-date",
+          "given": {
+            "ddate": "",
+            "dbr": "3型：干裂条状",
+            "ddiet": "粥"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请先选择记录日期"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "记录只写入本机 localStorage；导出在浏览器本地生成，导出前有明文本地隐私提示。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "在访客输入检查日期与类型（胃镜/肠镜、普通/无痛）后，在浏览器本地生成检查倒计时与按日的清肠饮食清单（逐日列出进食、饮水与肠道准备事项），全部存于 localStorage，无任何网络请求。",
+      "在访客选择当前用药与幽门螺杆菌检测计划后，依据内置公开指南间隔规则表在浏览器本地生成停药间隔科普性参考与提醒说明，随结果显示指南来源与更新日期，不做个体用药建议，无任何网络请求。",
+      "在浏览器本地记录每日饮食与排便（布里斯托七型分类），生成结构化日记视图与统计，并从日记与准备数据一键导出可打印/图片格式的面诊沟通摘要单，导出前弹本地隐私提示，无任何网络请求。"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "5bae5504cd37868a32cd2227e608dda7d963a5ef90a4293bf3a21ed07a659634",
+  "assetPlan": [
+    {
+      "path": "/images/prep-dayrail.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/6856815/pexels-photo-6856815.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-eating-pumpkin-soup-6856815/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "宽幅横条，压暗去饱和到墨青一侧，只保留台灯一处暖光；无边框、不叠字",
+      "shape": "通栏横条，右边缘与容器对齐"
+    },
+    {
+      "path": "/images/prep-list-hands.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/6170173/pexels-photo-6170173.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-person-writing-on-a-paper-6170173/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "answer",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅，去饱和到墨青一侧，只留笔尖与纸面的一点亮；与右侧正文同顶边",
+      "shape": "竖幅 4:5，圆角 18px"
+    },
+    {
+      "path": "/images/soft-diet-bowl.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/33171278/pexels-photo-33171278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/delicious-chicken-rice-porridge-with-eggs-33171278/",
+      "license": "pexels-license",
+      "attribution": "Anya Dunes via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "tools",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅，压暗去饱和，与右侧卡片列表同高；不加边框",
+      "shape": "竖幅 4:5"
+    },
+    {
+      "path": "/images/waiting-corridor.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/18446450/pexels-photo-18446450.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/chairs-in-an-empty-corridor-18446450/",
+      "license": "pexels-license",
+      "attribution": "Leonell Mendoza via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "usage",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "宽幅横条，压暗去饱和到墨青一侧，与左侧竖轨同高",
+      "shape": "通栏横条，端部圆角 18px"
+    },
+    {
+      "path": "/images/prep-solution-jug.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/8004597/pexels-photo-8004597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/measuring-cup-on-table-8004597/",
+      "license": "pexels-license",
+      "attribution": "Darina Belonogova via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/tools/colonoscopy-prep/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅，压暗到墨青一侧，液体保留一点清亮反光",
+      "shape": "竖幅 4:5"
+    },
+    {
+      "path": "/images/lab-sample-tube.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/8442376/pexels-photo-8442376.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/test-tubes-with-labels-on-a-rack-8442376/",
+      "license": "pexels-license",
+      "attribution": "Pavel Danilyuk via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/tools/hp-med-timing/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅，去饱和，冷光偏墨青；与左侧竖轨同高",
+      "shape": "竖幅 4:5"
+    },
+    {
+      "path": "/images/journal-morning-table.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/6623901/pexels-photo-6623901.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/notebook-and-cereal-on-a-table-6623901/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/tools/gut-journal/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅，晨光一侧略暖、整体压到墨青；与左侧竖轨同高",
+      "shape": "竖幅 4:5"
+    },
+    {
+      "path": "/images/family-kitchen.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/5119837/pexels-photo-5119837.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-parent-and-a-child-kneading-dough-5119837/",
+      "license": "pexels-license",
+      "attribution": "Arina Krasnikova via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "trust",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "宽幅横条，压暗去饱和，与右侧信任说明同高",
+      "shape": "通栏横条"
+    },
+    {
+      "path": "/images/contact-desk.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7703310/pexels-photo-7703310.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sticky-note-on-a-desk-lamp-7703310/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "response-time",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "宽幅横条，压暗到墨青、只留台灯一处暖光",
+      "shape": "通栏横条"
+    },
+    {
+      "path": "/images/entities/hp-antibiotic-4w.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hp-antibiotic-4w",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hp-bismuth-4w.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hp-bismuth-4w",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hp-ppi-2w.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hp-ppi-2w",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hp-h2ra-2w.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hp-h2ra-2w",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hp-serology-none.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hp-serology-none",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-1.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-1",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-2.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-2",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-3.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-3",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-4.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-5.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-5",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-6.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-6",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bristol-type-7.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "bristol-type-7",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-price.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-profiles.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-profiles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-tools.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-tools",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-storage.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-storage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#143138;--surface:#1b3a41;--surface-2:#22474f;--text:#f2efe6;--text-quiet:#bccdc9;--accent:#e2a33c;--accent-ink:#1a2320;--secondary:#9ed7c8;--field-edge:#6ea199;--font:\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",system-ui,sans-serif;--step-1:13px;--step-2:15px;--step-3:17px;--step-4:20px;--step-5:clamp(26px,3.1vw,40px);--space-related:8px;--space-group:16px;--space-section:clamp(40px,6vw,72px);--radius-card:18px;--radius-field:10px;--container:1200px}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%;color-scheme:dark}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font);font-size:var(--step-3);line-height:1.85;text-wrap:pretty;overflow-wrap:anywhere}\nh1,h2,h3{font-weight:700;line-height:1.25;letter-spacing:0;margin:0 0 var(--space-related);text-wrap:balance}\np{margin:0 0 var(--space-group);max-width:36em}\na{color:var(--secondary)}\n.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.site-header{padding:14px 0}\n.header-inner{display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap}\n.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:var(--step-3)}\n.brand svg{width:26px;height:26px;display:block;flex:none}\n.nav{display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap;margin-left:26px}\n.nav a{color:var(--text-quiet);text-decoration:none;font-size:var(--step-2);min-height:44px;display:inline-flex;align-items:center;padding:0 2px}\n.nav a:hover{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}\n.nav a[aria-current=\"page\"]{color:var(--text);font-weight:600}\n.header-cta{margin-left:auto;color:var(--text);text-decoration:underline;text-underline-offset:4px;font-size:var(--step-2);min-height:44px;display:inline-flex;align-items:center;padding:0 4px}\n.header-cta:hover{color:var(--secondary);text-decoration-thickness:2px}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.first{padding:clamp(18px,3vw,44px) 0 clamp(28px,5vw,56px)}\n.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}\n.hero-copy{max-width:30em}\nh1{font-size:var(--step-5);line-height:1.3}\n.lede{font-size:var(--step-3);color:var(--text);margin-bottom:var(--space-related)}\n.fineprint{font-size:var(--step-1);color:var(--text-quiet);margin:0}\n.preparation-card{background:var(--surface);border-radius:var(--radius-card);padding:clamp(16px,2vw,24px);color:var(--text)}\n.mode-tabs{display:flex;gap:4px;background:var(--surface-2);border-radius:999px;padding:4px;margin-bottom:var(--space-group)}\n.mode-tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--text-quiet);font:inherit;font-size:var(--step-2);cursor:pointer;transition:background .16s ease,color .16s ease}\n.mode-tabs button[aria-selected=\"true\"]{background:var(--background);color:var(--text);font-weight:600}\n.mode-tabs button:hover{color:var(--text);background:rgba(158,215,200,.14)}\n.mode-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.panel[hidden]{display:none}\n.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:var(--space-group)}\n.fields .wide{grid-column:1/-1}\n.field{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}\n.field label{font-size:var(--step-1);color:var(--text-quiet)}\n.field input,.field select,.field textarea{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--field-edge);border-radius:var(--radius-field);background:var(--background);color:var(--text);font:inherit;font-size:var(--step-3);line-height:1.6;transition:border-color .16s ease,background .16s ease}\n.field textarea{min-height:64px;resize:vertical}\n.field select{padding-right:40px;cursor:pointer}\n.field:has(select)::after{content:\"\";position:absolute;right:16px;bottom:20px;width:8px;height:8px;border-right:2px solid var(--secondary);border-bottom:2px solid var(--secondary);transform:rotate(45deg);pointer-events:none}\n.field input::placeholder,.field textarea::placeholder{color:#9fb3af}\n.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--secondary);background:var(--surface-2)}\n.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}\n.btn-primary{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 20px;border:0;border-radius:var(--radius-field);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:var(--step-3);cursor:pointer;transition:background .16s ease,transform .16s ease}\n.btn-primary:hover{background:#efb455}\n.btn-primary:active{background:#c98d2c;transform:translateY(2px)}\n.btn-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}\n.btn-primary[aria-disabled=\"true\"],.btn-primary:disabled{background:#a29050;color:#1a2320;cursor:not-allowed;transform:none}\n.quiet{background:none;border:0;padding:0;margin-top:14px;color:var(--secondary);font:inherit;font-size:var(--step-2);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:24px;display:inline-flex;align-items:center}\n.quiet:hover{color:var(--text);text-decoration-thickness:2px}\n.quiet:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.hint{margin:12px 0 0;font-size:var(--step-1);color:var(--text-quiet);max-width:34em}\n.err{margin:10px 0 0;font-size:var(--step-1);color:#ffd9a0;display:none}\n.err.on{display:block}\n.result{display:none;margin-top:var(--space-group)}\n.result.on{display:block}\n.result-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:var(--step-2);color:var(--text-quiet);margin-bottom:10px}\n.result-head strong{font-size:var(--step-4);color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}\n.sub{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}\n.sub li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:var(--step-2);line-height:1.6}\n.sub .k{color:var(--secondary);white-space:nowrap}\n.src{margin:12px 0 0;font-size:var(--step-1);color:var(--text-quiet);max-width:34em}\n.dayrail{list-style:none;margin:0;padding:0 0 0 22px;position:relative}\n.dayrail:before{content:\"\";position:absolute;left:6px;top:10px;bottom:12px;width:2px;background:rgba(158,215,200,.35)}\n.dayrail li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:0 0 12px;align-items:start}\n.dayrail li:before{content:\"\";position:absolute;left:-22px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--secondary)}\n.dayrail li:last-child:before{background:var(--accent)}\n.dayrail .d{font-size:var(--step-2);color:var(--secondary);font-variant-numeric:tabular-nums;white-space:nowrap}\n.dayrail .t{font-size:var(--step-2);line-height:1.6;color:var(--text)}\n.dayrail li:last-child .t{font-weight:600}\n.alert-band{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:var(--radius-field);padding:var(--space-group) clamp(16px,2vw,22px)}\n@media (prefers-reduced-motion:no-preference){\n[data-state=\"result\"] .result{display:block}\n[data-state=\"result\"] .hint{display:none}\n[data-state=\"result\"] .dayrail li{animation:rail-in .24s ease both}\n[data-state=\"result\"] .dayrail li:nth-child(2){animation-delay:.04s}\n[data-state=\"result\"] .dayrail li:nth-child(3){animation-delay:.08s}\n[data-state=\"result\"] .dayrail li:nth-child(4){animation-delay:.12s}\n[data-state=\"result\"] .dayrail li:nth-child(5){animation-delay:.16s}\n[data-state=\"result\"] .dayrail li:nth-child(6){animation-delay:.2s}\n[data-state=\"result\"] .dayrail li:nth-child(7){animation-delay:.24s}\n[data-state=\"result\"] .dayrail li:nth-child(8){animation-delay:.28s}\n}\n@keyframes rail-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}\n@media (max-width:900px){\n.hero-grid{display:block}\n.hero-copy{max-width:none}\nh1{font-size:clamp(21px,5.4vw,26px);line-height:1.35;margin-bottom:6px}\n.lede{font-size:var(--step-2);line-height:1.7;margin-bottom:14px;max-width:34em}\n.first{padding-top:10px}\n.fields{grid-template-columns:1fr 1fr;gap:10px}\n.fields .field:first-child{grid-column:1/-1}\n.preparation-card{padding:14px}\n.mode-tabs button{font-size:var(--step-2);padding:0 4px}\n.nav{margin-left:0;order:3;width:100%;gap:16px}\n.header-inner{gap:10px}\n.dayrail li{grid-template-columns:78px minmax(0,1fr);gap:8px}\n.dayrail .d{white-space:normal}\n}\n@media (prefers-reduced-motion:reduce){\n*{animation-duration:.001ms!important;transition-duration:.001ms!important}.dayrail li{opacity:1!important;transform:none!important}\n}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "prep-plan",
+      "hp-timing",
+      "gut-journal"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/prep-dayrail.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "工具",
+      "links": [
+        {
+          "label": "肠镜准备清单",
+          "href": "/tools/colonoscopy-prep/"
+        },
+        {
+          "label": "停药间隔参考",
+          "href": "/tools/hp-med-timing/"
+        },
+        {
+          "label": "排便日记",
+          "href": "/tools/gut-journal/"
+        }
+      ]
+    },
+    {
+      "title": "本站",
+      "links": [
+        {
+          "label": "定价",
+          "href": "/pricing/"
+        },
+        {
+          "label": "联系与反馈",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "条款",
+      "links": [
+        {
+          "label": "免责声明与急重症警示",
+          "href": "/disclaimer/"
+        },
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站科普内容由何亮医师核准，仅供健康科普与就医准备参考，不构成医学诊断、处方或治疗建议；文中提及的医院与互联网医院平台与本站无隶属或合作关系。出现呕血、黑便、持续剧烈腹痛、不明原因消瘦或吞咽困难，请立即线下急诊。",
+  "analyticsTags": {
+    "plausible": {
+      "script": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "weichangbaoweizhang.com"
+    }
+  }
+}

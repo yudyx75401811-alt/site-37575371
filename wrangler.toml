@@ -1,0 +1,78 @@
+name = "shipsite-site-prj-1239729e-eec-site-37575371"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-1239729e-eec-site-37575371.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-1239729e-eec-site-37575371-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-1239729e-eec-site-37575371.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "shipsite-site-prj-1239729e-eec-site-37575371"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-1239729e-eec-site-37575371.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+# 站点自己的 D1：登录会话、支付订单/授权、全站事件、联系留言。
+# 预览与生产各一个库，QA 的测试行不会进访客数据（wrangler.toml 是唯一记录）。
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "weichang-gi-preview"
+database_id = "52a9f8cd-ba01-45f8-b5d6-6373e5925c27"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "weichang-gi-production"
+database_id = "4130835e-0ae9-4f70-8892-f2ae33cb7f34"
+migrations_dir = "migrations"
