@@ -1,0 +1,1167 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+}
+
+/*
+  本站样式扩展。设计配方（token、导航、hero、准备卡、字段、按钮、模式切换、
+  日程轨）在 components/native/recipe-styles.ts；这里只补配方没有的部分：
+  工具结果状态、弹窗、页脚、文档页、定价卡与打印。一律取用配方同一组 token。
+*/
+
+/* —— 跳转链接与屏幕阅读器 —— */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -56px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  border-radius: var(--radius-field);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.16s ease;
+}
+.skip-link:focus-visible {
+  top: 12px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* —— 工具结果区状态（空 / 成功 / 报错） —— */
+.result-zone {
+  margin-top: var(--space-group);
+}
+.err {
+  margin: 0 0 var(--space-related);
+  padding: 12px 14px;
+  border-radius: var(--radius-field);
+  background: rgba(255, 120, 98, 0.16);
+  color: #ffd9cf;
+  font-size: var(--step-2);
+  max-width: none;
+}
+.err.plain {
+  background: rgba(226, 163, 60, 0.14);
+  color: #f0cf9a;
+}
+.result {
+  animation: rise 0.28s ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result {
+    animation: none;
+  }
+}
+.plan-headline {
+  margin: 0 0 6px;
+  font-size: var(--step-4);
+  font-weight: 700;
+  color: var(--accent);
+  max-width: none;
+}
+.plan-typeline {
+  margin: 0 0 var(--space-related);
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+}
+.src {
+  margin: 0 0 8px;
+  font-size: var(--step-1);
+  color: var(--text-quiet);
+  max-width: none;
+}
+.src a {
+  color: var(--secondary);
+}
+.privacy {
+  margin: 0 0 4px;
+  font-size: var(--step-1);
+  color: var(--text-quiet);
+}
+
+/* —— 日程轨（检查准备清单） —— */
+.dayrail {
+  list-style: none;
+  margin: 0 0 var(--space-group);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dayrow {
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dayrow-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.daylabel {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: var(--step-3);
+  min-width: 44px;
+}
+.dayrow-head time {
+  color: var(--text);
+  font-size: var(--step-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(158, 215, 200, 0.14);
+  color: var(--secondary);
+  font-size: var(--step-1);
+}
+.dayrow-body {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.dayrow-body > div {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.dayrow-body dt {
+  flex: none;
+  width: 64px;
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+}
+.dayrow-body dd {
+  margin: 0;
+  font-size: var(--step-2);
+  line-height: 1.7;
+  flex: 1;
+}
+.checkrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: var(--step-1);
+  color: var(--text-quiet);
+  cursor: pointer;
+}
+.checkrow input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.alert-note {
+  margin: 0 0 var(--space-related);
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  font-size: var(--step-2);
+  max-width: none;
+}
+.alert-note strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+/* —— 停药间隔结果 —— */
+.hp-interval {
+  display: inline-block;
+  font-size: var(--step-5);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.hp-drug {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+}
+.hp-note {
+  max-width: 36em;
+  font-size: var(--step-2);
+  color: var(--text);
+}
+.plan-note {
+  color: var(--secondary);
+  max-width: 36em;
+  font-size: var(--step-2);
+}
+
+/* —— 排便日记 —— */
+.stat-line {
+  margin: 0 0 8px;
+  font-size: var(--step-3);
+  font-weight: 700;
+  max-width: none;
+}
+.dist {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 var(--space-group);
+}
+.journal-list {
+  list-style: none;
+  margin: 0 0 var(--space-group);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.journal-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  background: var(--surface-2);
+  border-radius: var(--radius-field);
+  padding: 10px 14px;
+}
+.journal-row time {
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--step-2);
+}
+.journal-row .diet {
+  flex: 1 1 16em;
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+}
+.journal-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* —— 次级按钮（描边）与安静链接 —— */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius-field);
+  background: transparent;
+  color: var(--secondary);
+  font: inherit;
+  font-size: var(--step-2);
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.btn-secondary:hover {
+  background: rgba(158, 215, 200, 0.14);
+  color: var(--text);
+}
+.btn-secondary:active {
+  background: rgba(158, 215, 200, 0.22);
+}
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-secondary[aria-disabled="true"] {
+  border-color: #4b6a63;
+  color: #7da39a;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* —— 弹窗（本地隐私提示 / 导出提示 / 清空确认） —— */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 16, 18, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  max-width: 460px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.modal h2 {
+  font-size: var(--step-3);
+  margin-bottom: 10px;
+}
+.modal p {
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+  max-width: none;
+}
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* —— 页眉：菜单按钮与手机导航 —— */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--radius-field);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease;
+}
+.menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.menu-btn:hover {
+  border-color: var(--secondary);
+}
+.menu-btn[aria-expanded="true"] {
+  border-color: var(--secondary);
+}
+.menu-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 14px;
+}
+.mobile-nav a {
+  color: var(--text-quiet);
+  text-decoration: none;
+  font-size: var(--step-3);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.mobile-nav a:hover,
+.mobile-nav a[aria-current="page"] {
+  color: var(--text);
+}
+@media (max-width: 900px) {
+  .menu-btn {
+    display: inline-flex;
+    margin-left: 8px;
+  }
+  .nav {
+    display: none;
+  }
+}
+
+/* —— 手机首屏顺序：h1 → 准备卡 → 导语 → 小字（平台原则 P4 / 站点记忆决定） ——
+   hero-copy 在手机上 display:contents，让 h1/导语/小字成为 hero-grid 的直接格子，
+   配合 order 把准备卡提到导语之前。 */
+@media (max-width: 900px) {
+  .first .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .first .hero-copy {
+    display: contents;
+  }
+  .first .hero-copy h1 {
+    order: 0;
+  }
+  .first .home-tools {
+    order: 1;
+  }
+  .first .hero-copy .lede {
+    order: 2;
+  }
+  .first .hero-copy .fineprint {
+    order: 3;
+  }
+  .first .hero-ctas {
+    order: 4;
+  }
+}
+
+/* —— 页脚 —— */
+.site-footer {
+  margin-top: clamp(28px, 5vw, 64px);
+  background: var(--surface);
+  padding: 28px 0 36px;
+}
+.footer-compliance {
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  padding: 14px 0;
+  color: var(--text);
+  font-size: var(--step-2);
+  max-width: none;
+  margin-bottom: 24px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.footer-grid h2 {
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+  margin-bottom: 10px;
+}
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer-grid a {
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.footer-grid a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-small {
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+  margin: 0;
+}
+.footer-updated {
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+  margin: 0 0 10px;
+}
+
+/* —— 文档页（免责声明 / 隐私 / 条款 / 联系 / 指南正文） —— */
+.doc {
+  padding-bottom: 24px;
+}
+.doc h2 {
+  font-size: var(--step-4);
+  margin-top: clamp(24px, 4vw, 40px);
+}
+.doc h3 {
+  font-size: var(--step-3);
+}
+.doc ul,
+.doc ol {
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.doc .muted {
+  color: var(--text-quiet);
+}
+.doc-meta {
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+  margin-top: var(--space-group);
+}
+.tablewrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-group);
+}
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step-2);
+}
+.doc-table th,
+.doc-table td {
+  border: 1px solid var(--field-edge);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table th {
+  background: var(--surface-2);
+}
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq details {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 4px 18px;
+}
+.faq summary {
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: var(--step-2);
+}
+.faq details[open] summary {
+  color: var(--accent);
+}
+.faq details p {
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+}
+.band {
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  margin: var(--space-group) 0;
+}
+.band h2 {
+  margin-top: 0;
+}
+.band.redflag h2 {
+  color: #ffb3a1;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+.card h3 {
+  font-size: var(--step-3);
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+  margin: 0;
+}
+
+/* —— 定价页 —— */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.plan-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+.plan-card .btn-primary {
+  margin-top: auto;
+}
+.plan-flag {
+  color: var(--secondary);
+  font-size: var(--step-1);
+  margin: 0 0 8px;
+}
+.plan-name {
+  font-size: var(--step-4);
+  margin: 0 0 12px;
+}
+.price-fig {
+  font-size: var(--step-5);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.price-note {
+  color: var(--text-quiet);
+  font-size: var(--step-2);
+  margin: 6px 0 0;
+}
+.price-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.price-list li {
+  display: flex;
+  gap: 8px;
+  font-size: var(--step-2);
+}
+
+/* —— 表单状态行（联系表单） —— */
+.form-status {
+  min-height: 24px;
+  font-size: var(--step-2);
+  color: var(--secondary);
+  margin: 12px 0 0;
+  max-width: none;
+}
+
+/* —— 打印 —— */
+@media print {
+  .site-header,
+  .site-footer,
+  .menu-btn,
+  .modal-backdrop,
+  .skip-link {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .preparation-card,
+  .dayrow,
+  .band,
+  .card,
+  .plan-card,
+  .faq details {
+    background: #fff;
+    color: #111;
+    border: 1px solid #ccc;
+  }
+  .plan-headline,
+  .daylabel,
+  .alert-note strong {
+    color: #8a5a00;
+  }
+  .chip {
+    background: #eef4f2;
+    color: #24413a;
+  }
+}
+
+/* ===== 内页与首页正文版面（在配方之上追加；选择器都比配方高一级，免受加载顺序影响） ===== */
+
+.brand img {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex: none;
+}
+
+/* —— 页头区（内页） —— */
+.page-hero {
+  padding: clamp(24px, 4vw, 56px) 0 0;
+}
+.page-hero h1 {
+  max-width: 30em;
+}
+.page-hero .lede {
+  max-width: 46em;
+}
+.cta-row {
+  display: flex;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--space-related);
+}
+.cta-row .quiet {
+  min-height: 44px;
+}
+.cta-row .btn-primary {
+  width: auto;
+  min-width: 180px;
+}
+
+/* —— 正文区块：标题在上、内容在下；纯文字区块收窄成居中阅读栏（标题与正文同栏） —— */
+.sec {
+  margin-top: var(--space-section);
+}
+.sec > h2 {
+  margin: 0 0 var(--space-group);
+  font-size: var(--step-4);
+}
+.sec-body {
+  min-width: 0;
+}
+.sec-narrow {
+  max-width: 40em;
+}
+.home-body .sec:first-child {
+  margin-top: clamp(8px, 2vw, 20px);
+}
+.sec-body .prose {
+  margin-bottom: var(--space-group);
+  max-width: 38em;
+}
+.band-warn .prose {
+  max-width: 38em;
+}
+
+.items-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.items-grid .item {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+}
+.items-grid .item h3 {
+  font-size: var(--step-3);
+  margin-bottom: 6px;
+}
+.items-grid .item p {
+  margin: 0;
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+}
+.tools-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tool-item-fig {
+  margin-top: 12px;
+}
+.items-list {
+  list-style: none;
+  margin: var(--space-group) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 36em;
+}
+.items-list .item h3 {
+  font-size: var(--step-3);
+  margin-bottom: 4px;
+}
+.items-list .item p {
+  margin: 0;
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+}
+
+.steps {
+  list-style: none;
+  margin: var(--space-group) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 36em;
+}
+.steps li {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 14px 18px;
+}
+.steps h3 {
+  font-size: var(--step-3);
+  margin-bottom: 4px;
+}
+.steps p {
+  margin: 0;
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+}
+
+/* —— 红旗警示带：全宽色带，文字与页面内容边对齐（--edge 算法与 .container 一致） —— */
+.band-wrap {
+  margin-top: var(--space-section);
+}
+.band-warn {
+  background: var(--surface-2);
+  border-radius: 0;
+  padding: clamp(24px, 3.4vw, 44px) calc(clamp(16px, 4vw, 32px) + max(0px, (100% - 1200px) / 2));
+}
+.band-warn h2 {
+  margin-top: 0;
+  color: #ffb3a1;
+  font-size: var(--step-4);
+}
+.band-warn .items-grid .item {
+  background: var(--background);
+}
+.band-warn .doc-table th {
+  background: var(--surface);
+}
+
+/* —— FAQ：居中阅读栏，标题与条目同栏 —— */
+.faq {
+  margin-top: var(--space-section);
+  max-width: 40em;
+}
+.faq h2 {
+  font-size: var(--step-4);
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: none;
+}
+.faq-item {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 14px 18px;
+}
+.faq-item h3 {
+  font-size: var(--step-3);
+  margin-bottom: 6px;
+}
+.faq-item p {
+  margin: 0;
+  max-width: none;
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+}
+
+/* —— 数据表 —— */
+.tablewrap {
+  margin: var(--space-group) 0 0;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.tablewrap figcaption {
+  margin-top: 8px;
+}
+
+/* —— 工具区（内页） —— */
+.tool-area {
+  margin-top: clamp(16px, 3vw, 32px);
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+.tool-grid.flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+.tool-intro h2 {
+  font-size: var(--step-4);
+}
+.tool-intro .prose {
+  margin-bottom: var(--space-related);
+}
+.tool-intro-narrow {
+  max-width: 52em;
+}
+.tool-card-col {
+  min-width: 0;
+}
+.journal-tool .tool-card-col {
+  max-width: 780px;
+  margin-inline: auto;
+}
+/* 覆盖配方里 .result/.err 的 display:none 与 .dayrail 的旧网格结构：
+   本站工具的结果由 React 按状态渲染，出现即应可见。 */
+.result-zone .result,
+.result-zone .err {
+  display: block;
+}
+.result-zone .dayrail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 var(--space-group);
+  padding: 0;
+  position: static;
+}
+.result-zone .dayrail::before {
+  content: none;
+}
+.result-zone .dayrail li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  position: static;
+}
+.result-zone .dayrail li::before,
+.result-zone .dayrail li:last-child::before {
+  content: none;
+}
+.fields.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* —— 首页工具卡 —— */
+.home-tools {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.home-tool-panel {
+  min-width: 0;
+}
+
+/* —— 联系页 —— */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+  margin-top: var(--space-group);
+}
+.contact-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: clamp(16px, 2vw, 24px);
+}
+.contact-card h2 {
+  font-size: var(--step-4);
+  margin-top: 0;
+}
+.contact-info {
+  min-width: 0;
+}
+.contact-info .sec {
+  display: block;
+  margin-top: var(--space-group);
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 var(--space-group);
+}
+.form-field label {
+  font-size: var(--step-1);
+  color: var(--text-quiet);
+}
+.contact-form .form-field input,
+.contact-form .form-field textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--radius-field);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step-3);
+  line-height: 1.6;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+.contact-form .form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.contact-form .form-field input:hover,
+.contact-form .form-field textarea:hover {
+  border-color: var(--secondary);
+  background: var(--surface-2);
+}
+.contact-form .form-field input:focus-visible,
+.contact-form .form-field textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.contact-form .form-field input::placeholder,
+.contact-form .form-field textarea::placeholder {
+  color: #9fb3af;
+}
+.contact-form .btn-primary {
+  width: auto;
+  min-width: 160px;
+}
+
+/* —— 页脚附注 —— */
+.footer-note {
+  margin: 12px 0 0;
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+  line-height: 1.9;
+  max-width: 64em;
+}
+
+/* —— 定价卡的价格行 —— */
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.plan-price .per {
+  color: var(--text-quiet);
+  font-size: var(--step-3);
+}
+.plan-desc {
+  margin: 10px 0 0;
+  font-size: var(--step-2);
+  color: var(--text-quiet);
+}
+
+/* —— 法律文档两种骨架 —— */
+.doc-flow {
+  max-width: 44em;
+  margin-inline: auto;
+}
+.doc-flow h2 {
+  font-size: var(--step-4);
+  margin-top: var(--space-section);
+}
+.doc-flow section:first-child h2 {
+  margin-top: var(--space-group);
+}
+.legal-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: clamp(16px, 2vw, 24px);
+  margin-top: var(--space-group);
+}
+.legal-card h2 {
+  margin-top: 0;
+  font-size: var(--step-4);
+}
+
+@media (max-width: 900px) {
+  .sec {
+    display: block;
+  }
+  .tool-grid,
+  .tool-grid.flip {
+    display: block;
+  }
+  .tool-grid.flip .tool-intro {
+    margin-top: var(--space-group);
+  }
+  .contact-grid {
+    display: block;
+  }
+  .contact-info {
+    margin-top: var(--space-group);
+  }
+  .items-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* —— 正文里的链接必须带下划线，不靠颜色区分（WCAG 1.4.1）—— */
+main .prose a,
+main p a,
+main li a,
+main figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* —— 代码图示（components/site/figures.tsx）—— */
+.prep-sample {
+  margin: var(--space-section) 0 0;
+}
+.prep-sample figcaption {
+  margin-top: 8px;
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+}
+.tool-mini {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-top: 10px;
+}
+.flow-figure {
+  margin: var(--space-group) 0 0;
+}
+.flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.flow-node {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 10px 14px;
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+.flow-arrow {
+  color: var(--text-quiet);
+}
+.flow-figure figcaption {
+  margin-top: 8px;
+  color: var(--text-quiet);
+  font-size: var(--step-1);
+}
+
+/* —— 首屏导语与正文的段距：用间距刻度，不再贴在一起 —— */
+.first .hero-copy .lede {
+  margin-bottom: var(--space-group);
+}
+
+/* 页脚小字里的站外链接（Free 版“由 ShipSite 构建”）：下划线，让它读得出是链接（axe 1.4.1） */
+.footer-small a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* 页脚组链接的可点区域放大到 ≥44px 高（WCAG 2.5.8 舒适目标） */
+.footer-grid a {
+  display: inline-block;
+  padding: 12px 0;
+}
