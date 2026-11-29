@@ -36,7 +36,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   return (
     <header className="site-header">
-      <div className="container header-in">
+      <div className="container header-inner">
         <Link href="/" className="brand" aria-label={config.brandName}>
           {config.brandLogo ? (
             <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />

@@ -40,7 +40,7 @@ export default function HomePage({ content, config }: PageProps) {
               </div>
             </div>
             <div className="preparation-card hero-tool">
-              <PrepPlanCard s={s} />
+              <PrepPlanCard s={s} compact />
             </div>
           </div>
         </section>

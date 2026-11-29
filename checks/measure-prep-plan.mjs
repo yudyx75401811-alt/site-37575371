@@ -23,9 +23,9 @@ function isoAdd(iso, days) {
 async function runCase(page, { pdate, ptype, panes }) {
   await page.goto(BASE + "/tools/colonoscopy-prep/", { waitUntil: "domcontentloaded" });
   await page.locator('form[data-tool="prep-plan"]').waitFor({ timeout: 15000 });
-  await page.fill("#pp-pdate", pdate);
-  await page.selectOption("#pp-ptype", ptype);
-  await page.selectOption("#pp-panes", panes);
+  await page.fill("#pdate", pdate);
+  await page.selectOption("#ptype", ptype);
+  await page.selectOption("#panes", panes);
   await page.locator('[data-tool-run="run-prep"]').click();
   try {
     await page.waitForSelector(".modal .modal-actions .btn-primary", { timeout: 1500 });
@@ -102,7 +102,7 @@ try {
   // 过去日期：不得无声地给出正常日程，必须出现警示或明确报错
   const past = await runCase(page, { pdate: "2020-01-01", ptype: "肠镜", panes: "普通" });
   const warn = await page.locator(".result-zone .err.plain").count();
-  await page.fill("#pp-pdate", "");
+  await page.fill("#pdate", "");
   await page.locator('[data-tool-run="run-prep"]').click();
   const errEmpty = await page.locator(".result-zone .err").count();
   measure(
@@ -114,7 +114,7 @@ try {
   );
 
   // 非法日期：明确报错
-  await page.fill("#pp-pdate", "2027-02-30");
+  await page.fill("#pdate", "2027-02-30");
   await page.locator('[data-tool-run="run-prep"]').click();
   const err = await page.locator(".result-zone .err").count();
   measure("prep 非法日期: 明确报错", err > 0, err, "条", "err visible");

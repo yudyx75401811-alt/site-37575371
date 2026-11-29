@@ -33,8 +33,8 @@ try {
   for (const [plan, drug, weeks] of RULES) {
     await page.goto(BASE + "/tools/hp-med-timing/", { waitUntil: "domcontentloaded" });
     await page.locator('form[data-tool="hp-timing"]').waitFor({ timeout: 15000 });
-    await page.selectOption("#hp-hplan", plan);
-    await page.selectOption("#hp-hdrug", drug);
+    await page.selectOption("#hplan", plan);
+    await page.selectOption("#hdrug", drug);
     await page.locator('[data-tool-run="run-med"]').click();
     if (!acked) {
       try {
@@ -60,7 +60,7 @@ try {
   const src = await page.locator('a[href*="medlineplus.gov"]').count();
   measure("hp: 参考来源链接（MedlinePlus）", src > 0, src, "个", "页面结果区来源链接");
   // 未选计划 → 明确报错
-  await page.selectOption("#hp-hplan", "");
+  await page.selectOption("#hplan", "");
   await page.locator('[data-tool-run="run-med"]').click();
   const err = await page.locator(".result-zone .err").count();
   measure("hp 未选计划: 明确报错", err > 0, err, "条", "err visible");

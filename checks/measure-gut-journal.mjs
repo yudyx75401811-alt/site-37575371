@@ -35,9 +35,9 @@ try {
   await page.locator('form[data-tool="gut-journal"]').waitFor({ timeout: 15000 });
   let acked = false;
   for (const [d, br, diet] of ENTRIES) {
-    await page.fill("#gj-ddate", d);
-    await page.selectOption("#gj-dbr", br);
-    await page.fill("#gj-ddiet", diet);
+    await page.fill("#ddate", d);
+    await page.selectOption("#dbr", br);
+    await page.fill("#ddiet", diet);
     await page.locator('[data-tool-run="run-diary"]').click();
     if (!acked) {
       try {

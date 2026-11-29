@@ -11,6 +11,7 @@ import {
   PANES_OPTIONS,
   PTYPE_OPTIONS,
   type PrepPlan,
+  toISODate,
 } from "@/lib/tools/prep-plan";
 import { ensureStorageAck, markStorageAck, readJson, removeKeys, saveJson } from "./shared";
 import { ApprovalBlock } from "@/components/site/ApprovalBlock";
@@ -19,7 +20,7 @@ import { track } from "@/lib/track";
 const K_LAST = "gi:prep:last";
 const K_CHECKS = "gi:prep:checks";
 
-export default function PrepPlanCard({ s }: { s: UiStrings }) {
+export default function PrepPlanCard({ s, compact = false }: { s: UiStrings; compact?: boolean }) {
   const [pdate, setPdate] = useState("2027-06-10");
   const [ptype, setPtype] = useState<string>("肠镜");
   const [panes, setPanes] = useState<string>("普通");
@@ -32,14 +33,15 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
 
   useEffect(() => {
     const last = readJson<{ pdate?: string; ptype?: string; panes?: string } | null>(K_LAST, null);
-    if (last?.pdate) {
-      setPdate(last.pdate);
-      if (last.ptype) setPtype(last.ptype);
-      if (last.panes) setPanes(last.panes);
-      // 恢复输入的同时重建清单：刷新后 rows>0、headline 非空。
-      const restored = buildPrepPlan({ pdate: last.pdate, ptype: last.ptype ?? "肠镜", panes: last.panes ?? "普通" });
-      if (restored.ok) setPlan(restored);
-    }
+    // 到达即出结果：上次保存的输入，否则默认值（默认日期已过则改为两周后），同一路径算出清单。
+    const fallback =
+      buildPrepPlan({ pdate, ptype, panes }).ok ? pdate : toISODate(new Date(Date.now() + 14 * 86400000));
+    const start = { pdate: last?.pdate ?? fallback, ptype: last?.ptype ?? ptype, panes: last?.panes ?? panes };
+    setPdate(start.pdate);
+    setPtype(start.ptype);
+    setPanes(start.panes);
+    const initial = buildPrepPlan(start);
+    if (initial.ok) setPlan(initial);
     setChecks(readJson<Record<string, boolean>>(K_CHECKS, {}));
   }, []);
 
@@ -90,17 +92,21 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
 
   const state = error ? "error" : plan ? "success" : "empty";
 
+  // 首页紧凑模式：只展示最近一个待办日，完整逐日清单在工具页。
+  const shownDays = compact && plan ? plan.days.slice(-1) : plan ? plan.days : [];
   return (
-    <div className="tool-surface" data-capability="prep-plan" data-operation="run">
+    <div className="tool-surface" data-capability="prep-plan" data-operation="run" data-instrument="prep-plan">
       <form data-tool="prep-plan" noValidate onSubmit={run}>
         <div className="fields">
           <div className="field">
-            <label htmlFor="pp-pdate">{s.prep.dateLabel}</label>
+            <label htmlFor="pdate">{s.prep.dateLabel}</label>
             <input
               ref={dateRef}
-              id="pp-pdate"
+              id="pdate"
               name="pdate"
-              data-tool-input
+              data-tool-input="pdate"
+              data-jtbd-input="pdate"
+              data-field="pdate"
               type="text"
               inputMode="numeric"
               autoComplete="off"
@@ -110,11 +116,13 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
             />
           </div>
           <div className="field">
-            <label htmlFor="pp-ptype">{s.prep.typeLabel}</label>
+            <label htmlFor="ptype">{s.prep.typeLabel}</label>
             <select
-              id="pp-ptype"
+              id="ptype"
               name="ptype"
-              data-tool-input
+              data-tool-input="ptype"
+              data-jtbd-input="ptype"
+              data-field="ptype"
               value={ptype}
               onChange={(e) => setPtype(e.target.value)}
             >
@@ -126,11 +134,13 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
             </select>
           </div>
           <div className="field">
-            <label htmlFor="pp-panes">{s.prep.panesLabel}</label>
+            <label htmlFor="panes">{s.prep.panesLabel}</label>
             <select
-              id="pp-panes"
+              id="panes"
               name="panes"
-              data-tool-input
+              data-tool-input="panes"
+              data-jtbd-input="panes"
+              data-field="panes"
               value={panes}
               onChange={(e) => setPanes(e.target.value)}
             >
@@ -142,7 +152,7 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
             </select>
           </div>
         </div>
-        <button type="submit" className="btn-primary" data-tool-run="run-prep">
+        <button type="submit" className="btn-primary" data-tool-run="run-prep" data-jtbd-action="run">
           {s.prep.run}
         </button>
         {!error && !plan && !cleared ? <p className="hint">{s.prep.hint}</p> : null}
@@ -157,7 +167,7 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
           {s.modal.storageBody}
         </p>
       ) : null}
-      <div className="result-zone" data-tool-output data-state={state} aria-live="polite">
+      <div className="result-zone" data-tool-output data-jtbd-result data-state={state} aria-live="polite">
         {error ? (
           <p className="err" role="alert">
             {error}
@@ -175,7 +185,7 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
               </p>
             ) : null}
             <ol className="dayrail">
-              {plan.days.map((d) => {
+              {shownDays.map((d) => {
                 const ck = `${d.fullDate}:${d.key}`;
                 return (
                   <li className="dayrow" key={d.key}>
@@ -215,6 +225,12 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
                 );
               })}
             </ol>
+            {compact ? (
+              <p className="plan-more">
+                <a href="/tools/colonoscopy-prep/">查看完整逐日清单（D-7 到检查日）→</a>
+              </p>
+            ) : (
+            <>
             <p className="src">
               <strong>{s.prep.sourceTitle}：</strong>
               <a href={s.prep.sourceUrl} target="_blank" rel="noopener noreferrer">
@@ -227,6 +243,8 @@ export default function PrepPlanCard({ s }: { s: UiStrings }) {
             <button type="button" className="quiet" onClick={clearLocal}>
               {s.prep.clear}
             </button>
+            </>
+            )}
           </div>
         ) : null}
       </div>

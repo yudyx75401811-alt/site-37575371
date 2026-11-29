@@ -35,17 +35,29 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
   const [dbr, setDbr] = useState<string>("未记录");
   const [ddiet, setDdiet] = useState("");
   const [entries, setEntries] = useState<JournalEntry[]>([]);
+  // 到达即有结果：本机没有记录时显示一条示例记录，访客记第一条时由真实记录替换。
+  const [seed, setSeed] = useState<JournalEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [ackNotice, setAckNotice] = useState(false);
   const [exportNotice, setExportNotice] = useState(false);
-  const [modal, setModal] = useState<null | "wipe">(null);
+  const [modal, setModal] = useState<null | "wipe" | "export">(null);
   const dateRef = useRef<HTMLInputElement>(null);
   const hydrated = useRef(false);
+  const rows = seed.length > 0 && entries.length === 0 ? seed : entries;
 
   useEffect(() => {
-    setEntries(readJson<JournalEntry[]>(K_ENTRIES, []));
+    const saved = readJson<JournalEntry[]>(K_ENTRIES, []);
+    setEntries(saved);
     if (!ddate) setDdate(toISODate(new Date()));
+    if (saved.length === 0) {
+      const demo = addEntry([], {
+        ddate: toISODate(new Date()),
+        dbr: "4型",
+        ddiet: "示例：早餐白粥与蒸蛋，饮水约 1200 ml",
+      });
+      if (demo.ok) setSeed(demo.list);
+    }
     hydrated.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -72,16 +84,18 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
     }
     setError(null);
     setEntries(res.list);
+    setSeed([]);
     setDdiet("");
     track("task_complete", { tool: "gut-journal", entries: res.list.length });
     persistList(res.list);
   }
 
-  function doExport() {
-    // 导出前先展示本地隐私提示（行内，立即可见），同一次点击内完成下载；
+  function downloadSummary() {
+    // 访客在导出确认弹窗里点了「我了解了，导出」后：关闭弹窗并同一次点击内完成下载；
     // 文件在浏览器本地生成，全程零网络请求。
     track("export", { tool: "gut-journal", format: "html" });
     setExportNotice(true);
+    setModal(null);
     const html = buildSummaryHtml(entries, toISODate(new Date()));
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -94,33 +108,46 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
 
+  function doExport() {
+    if (rows.length === 0) {
+      setNote(s.journal.emptyExport);
+      return;
+    }
+    // P32：导出明文前先弹出本地隐私与明文导出提示，确认后同一次点击内完成下载。
+    setModal("export");
+  }
+
   function confirmWipe() {
     setModal(null);
     removeKeys(K_ENTRIES);
     setEntries([]);
+    setSeed([]);
     setNote(s.journal.wipe);
   }
 
   function deleteRow(addedAt: number) {
     const next = entries.filter((e) => e.addedAt !== addedAt);
+    setSeed(seed.filter((e) => e.addedAt !== addedAt));
     setEntries(next);
     persistList(next);
   }
 
-  const sum = summarize(entries);
-  const state = entries.length > 0 ? "success" : error ? "error" : "empty";
+  const sum = summarize(rows);
+  const state = rows.length > 0 ? "success" : error ? "error" : "empty";
 
   return (
-    <div className="tool-surface" data-capability="gut-journal" data-operation="run">
+    <div className="tool-surface" data-capability="gut-journal" data-operation="run" data-instrument="gut-journal">
       <form data-tool="gut-journal" noValidate onSubmit={add}>
         <div className="fields">
           <div className="field">
-            <label htmlFor="gj-ddate">{s.journal.dateLabel}</label>
+            <label htmlFor="ddate">{s.journal.dateLabel}</label>
             <input
               ref={dateRef}
-              id="gj-ddate"
+              id="ddate"
               name="ddate"
-              data-tool-input
+              data-tool-input="ddate"
+              data-jtbd-input="ddate"
+              data-field="ddate"
               type="text"
               inputMode="numeric"
               autoComplete="off"
@@ -130,11 +157,13 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
             />
           </div>
           <div className="field">
-            <label htmlFor="gj-dbr">{s.journal.typeLabel}</label>
+            <label htmlFor="dbr">{s.journal.typeLabel}</label>
             <select
-              id="gj-dbr"
+              id="dbr"
               name="dbr"
-              data-tool-input
+              data-tool-input="dbr"
+              data-jtbd-input="dbr"
+              data-field="dbr"
               value={dbr}
               onChange={(e) => setDbr(e.target.value)}
             >
@@ -146,11 +175,13 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
             </select>
           </div>
           <div className="field wide">
-            <label htmlFor="gj-ddiet">{s.journal.dietLabel}</label>
+            <label htmlFor="ddiet">{s.journal.dietLabel}</label>
             <textarea
-              id="gj-ddiet"
+              id="ddiet"
               name="ddiet"
-              data-tool-input
+              data-tool-input="ddiet"
+              data-jtbd-input="ddiet"
+              data-field="ddiet"
               rows={2}
               placeholder={s.journal.dietPh}
               value={ddiet}
@@ -158,10 +189,10 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
             />
           </div>
         </div>
-        <button type="submit" className="btn-primary" data-tool-run="run-diary">
+        <button type="submit" className="btn-primary" data-tool-run="run-diary" data-jtbd-action="run">
           {s.journal.run}
         </button>
-        {!error && entries.length === 0 && !note ? <p className="hint">{s.journal.hint}</p> : null}
+        {!error && rows.length === 0 && !note ? <p className="hint">{s.journal.hint}</p> : null}
         {note ? (
           <p className="hint" role="status">
             {note}
@@ -173,16 +204,16 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
           {s.modal.storageBody}
         </p>
       ) : null}
-      <div className="result-zone" data-tool-output data-state={state} aria-live="polite">
+      <div className="result-zone" data-tool-output data-jtbd-result data-state={state} aria-live="polite">
         {error ? (
           <p className="err" role="alert">
             {error}
           </p>
         ) : null}
-        {entries.length === 0 && !error ? <p className="hint">{s.journal.empty}</p> : null}
-        {entries.length > 0 ? (
+        {rows.length === 0 && !error ? <p className="hint">{s.journal.empty}</p> : null}
+        {rows.length > 0 ? (
           <div className="result">
-            <p className="stat-line">{fmt(s.journal.statsLine, { n: entries.length })}</p>
+            <p className="stat-line">{fmt(s.journal.statsLine, { n: rows.length })}</p>
             <div className="dist">
               <span className="chip">
                 {s.journal.rangeLabel}：{sum.from} 至 {sum.to}
@@ -194,7 +225,7 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
               ))}
             </div>
             <ul className="journal-list">
-              {entries.map((e) => (
+              {rows.map((e) => (
                 <li className="journal-row" key={e.addedAt}>
                   <time dateTime={e.date}>{e.date}</time>
                   <span className="chip">{e.br}</span>
@@ -215,14 +246,6 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
                 {s.modal.exportTitle}：{s.modal.exportBody}
               </p>
             ) : null}
-            <div className="journal-actions">
-              <button type="button" className="btn-secondary" onClick={doExport}>
-                {s.journal.exportBtn}
-              </button>
-              <button type="button" className="quiet" onClick={() => setModal("wipe")}>
-                {s.journal.wipe}
-              </button>
-            </div>
             <p className="src">
               <strong>{s.journal.sourceTitle}：</strong>
               <a href={JOURNAL_SOURCE.url} target="_blank" rel="noopener noreferrer">
@@ -234,6 +257,17 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
             <p className="privacy">{s.journal.privacy}</p>
           </div>
         ) : null}
+        {/* 调整与导出紧挨结果：记录为空时也保留，导出给出提示。 */}
+        <div className="journal-actions">
+          <button type="button" className="btn-secondary" onClick={doExport}>
+            {s.journal.exportBtn}
+          </button>
+          {rows.length > 0 ? (
+            <button type="button" className="quiet" onClick={() => setModal("wipe")}>
+              {s.journal.wipe}
+            </button>
+          ) : null}
+        </div>
       </div>
       <Modal
         open={modal === "wipe"}
@@ -244,6 +278,15 @@ export default function GutJournalCard({ s }: { s: UiStrings }) {
         cancelLabel={s.modal.wipeCancel}
         onCancel={() => setModal(null)}
       />
+      {modal === "export" ? (
+        <Modal
+          open
+          title={s.modal.exportTitle}
+          body={s.modal.exportBody}
+          okLabel={s.modal.exportOk}
+          onOk={downloadSummary}
+        />
+      ) : null}
     </div>
   );
 }

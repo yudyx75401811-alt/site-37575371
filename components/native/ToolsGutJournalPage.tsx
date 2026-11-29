@@ -21,19 +21,21 @@ export default function ToolsGutJournalPage({ content, config }: PageProps) {
       <SiteHeader config={config} />
       <main id="main">
         <article>
-        <section className="page-hero container">
+        <section className="page-hero container journal-hero">
           <h1>{content.h1}</h1>
-          <p className="lede"><RichText text={content.heroText} /></p>
-          <CtaRow ctas={content.ctas} />
+          <p className="lede">{content.ledeShort}</p>
         </section>
         {toolSec ? (
-          <section className="container tool-area journal-tool" id="tool">
-            <div className="tool-intro tool-intro-narrow">
-              <h2>{toolSec.title}</h2>
-              <SectionBody sec={toolSec} />
-            </div>
+          <section className="container tool-area journal-tool journal-page" id="tool">
             <div className="tool-card-col">
               <GutJournalCard s={s} />
+            </div>
+            {/* 说明与入口放在工具下方：首屏只留标题、一句导语和工具闭环。 */}
+            <div className="tool-intro tool-intro-narrow journal-after">
+              <h2>{toolSec.title}</h2>
+              <p className="prose"><RichText text={content.heroText} /></p>
+              <SectionBody sec={toolSec} />
+              <CtaRow ctas={content.ctas} />
             </div>
           </section>
         ) : null}

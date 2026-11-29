@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 export default function PracticePage() {
   const s = uiStringsFor(siteConfig.language);
   return (
-    <>
+    <html lang={siteConfig.language}>
+      <body>
       <SkipLink label={s.chrome.skip} />
       <SiteHeader config={siteConfig} />
       <main id="main">
@@ -56,6 +57,7 @@ export default function PracticePage() {
         </article>
       </main>
       <SiteFooter config={siteConfig} />
-    </>
+      </body>
+    </html>
   );
 }

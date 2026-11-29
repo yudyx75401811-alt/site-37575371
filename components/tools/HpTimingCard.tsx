@@ -28,8 +28,13 @@ export default function HpTimingCard({ s }: { s: UiStrings }) {
 
   useEffect(() => {
     const last = readJson<{ hplan?: string; hdrug?: string } | null>(K_LAST, null);
-    if (last?.hplan) setHplan(last.hplan);
-    if (last?.hdrug) setHdrug(last.hdrug);
+    // 到达即出结果：默认值（或上次保存的选择）合法，直接算出停药间隔参考。
+    const a = last?.hplan ?? hplan;
+    const b = last?.hdrug ?? hdrug;
+    setHplan(a);
+    setHdrug(b);
+    const initial = buildHpTiming(a, b);
+    if (initial.ok) setR(initial);
   }, []);
 
   function persist() {
@@ -68,15 +73,17 @@ export default function HpTimingCard({ s }: { s: UiStrings }) {
   const state = error ? "error" : r ? "success" : "empty";
 
   return (
-    <div className="tool-surface" data-capability="hp-timing" data-operation="run">
+    <div className="tool-surface" data-capability="hp-timing" data-operation="run" data-instrument="hp-timing">
       <form data-tool="hp-timing" noValidate onSubmit={run}>
         <div className="fields two">
           <div className="field">
-            <label htmlFor="hp-hplan">{s.hp.planLabel}</label>
+            <label htmlFor="hplan">{s.hp.planLabel}</label>
             <select
-              id="hp-hplan"
+              id="hplan"
               name="hplan"
-              data-tool-input
+              data-tool-input="hplan"
+              data-jtbd-input="hplan"
+              data-field="hplan"
               value={hplan}
               onChange={(e) => setHplan(e.target.value)}
             >
@@ -89,11 +96,13 @@ export default function HpTimingCard({ s }: { s: UiStrings }) {
             </select>
           </div>
           <div className="field">
-            <label htmlFor="hp-hdrug">{s.hp.drugLabel}</label>
+            <label htmlFor="hdrug">{s.hp.drugLabel}</label>
             <select
-              id="hp-hdrug"
+              id="hdrug"
               name="hdrug"
-              data-tool-input
+              data-tool-input="hdrug"
+              data-jtbd-input="hdrug"
+              data-field="hdrug"
               value={hdrug}
               onChange={(e) => setHdrug(e.target.value)}
             >
@@ -105,7 +114,7 @@ export default function HpTimingCard({ s }: { s: UiStrings }) {
             </select>
           </div>
         </div>
-        <button type="submit" className="btn-primary" data-tool-run="run-med">
+        <button type="submit" className="btn-primary" data-tool-run="run-med" data-jtbd-action="run">
           {s.hp.run}
         </button>
         {!error && !r && !cleared ? <p className="hint">{s.hp.hint}</p> : null}
@@ -120,7 +129,7 @@ export default function HpTimingCard({ s }: { s: UiStrings }) {
           {s.modal.storageBody}
         </p>
       ) : null}
-      <div className="result-zone" data-tool-output data-state={state} aria-live="polite">
+      <div className="result-zone" data-tool-output data-jtbd-result data-state={state} aria-live="polite">
         {error ? (
           <p className="err" role="alert">
             {error}

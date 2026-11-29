@@ -3,6 +3,7 @@
   "description": "用布里斯托大便分类七型记录每日排便与饮食，生成排便日记统计，并一键导出可打印的面诊沟通摘要单。全部数据存于本机浏览器，免费使用。",
   "h1": "排便日记与布里斯托大便分类记录工具",
   "heroText": "这个页面帮您把「今天大便什么样、吃了什么」记成一份清楚的排便日记：按国际通用的布里斯托量表七型逐日记录，自动生成日记视图和统计，并在面诊前一键导出一张可打印、可存图片的《面诊沟通摘要单》。所有记录只存在您自己设备的浏览器里，不上传、不联网，工具免费使用。",
+  "ledeShort": "按布里斯托量表七型逐日记录，自动生成统计，面诊前一键导出《面诊沟通摘要单》；记录只存在本机。",
   "ctas": [
     {
       "label": "开始记录排便日记",
@@ -168,11 +169,11 @@
         "@type": "SoftwareApplication",
         "name": "排便日记与布里斯托大便分类记录工具",
         "applicationCategory": "HealthApplication",
-    "author": {
-      "@type": "Person",
-      "name": "何亮",
-      "jobTitle": "医师"
-    },
+        "author": {
+          "@type": "Person",
+          "name": "何亮",
+          "jobTitle": "医师"
+        },
         "operatingSystem": "Web",
         "url": "https://weichangbaoweizhang.com/tools/gut-journal/",
         "offers": {

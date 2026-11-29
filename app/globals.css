@@ -1254,3 +1254,35 @@ sup.cite a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* 排便日记工具页：首屏闭环。标题一行、导语一行，工具在桌面上分成「输入 | 结果与导出」两栏。 */
+.journal-hero { padding-top: 20px; padding-bottom: 0; }
+.journal-hero h1 { max-width: none; font-size: var(--step-4); margin-bottom: 8px; }
+.journal-hero .lede { max-width: none; margin-bottom: 0; font-size: var(--step-2); }
+.journal-page.tool-area { margin-top: 18px; }
+.journal-page .tool-card-col { max-width: none; }
+.journal-page .journal-after { margin-top: var(--space-section); }
+@media (min-width: 1100px) {
+  .journal-page .tool-surface {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: var(--space-group);
+    align-items: start;
+  }
+  .journal-page .tool-surface > form { grid-column: 1; grid-row: 1; }
+  .journal-page .tool-surface > .result-zone { grid-column: 2; grid-row: 1; margin-top: 0; min-height: 100%; }
+  .journal-page .journal-actions { margin-top: var(--space-related); }
+}
+
+/* 页眉：导航与品牌同一行（组件用 .site-header .site-nav，配方只写了 .nav）。 */
+.site-header .site-nav{display:flex;gap:clamp(14px,2vw,26px);flex-wrap:nowrap;margin-left:26px;min-width:0}
+.site-header .site-nav a{color:var(--text-quiet);text-decoration:none;font-size:var(--step-2);min-height:44px;display:inline-flex;align-items:center;padding:0 2px;white-space:nowrap}
+.site-header .site-nav a:hover{color:var(--text);text-decoration:underline;text-decoration-decoration-thickness:2px;text-underline-offset:4px}
+.site-header .site-nav a[aria-current="page"]{color:var(--text);font-weight:600}
+.site-header .header-inner{flex-wrap:nowrap}
+@media (max-width:1100px){.site-header .site-nav{gap:12px;margin-left:8px}}
+@media (max-width:1100px){.site-header .site-nav{gap:12px;margin-left:8px}}
+
+/* 页眉一行：品牌不折行，右侧按钮按内容宽度；首页倒计时期标签用实底色保证对比 */
+.brand { white-space: nowrap; }
+.header-inner > a.btn, .header-inner > a[class*="btn"] { flex: 0 0 auto; }

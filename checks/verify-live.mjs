@@ -115,9 +115,9 @@ async function prepFlow(page) {
   await page.goto(BASE + "/tools/colonoscopy-prep/", { waitUntil: "domcontentloaded" });
   const form = page.locator('form[data-tool="prep-plan"]');
   await form.waitFor({ timeout: 15000 });
-  await page.fill("#pp-pdate", "2027-06-10");
-  await page.selectOption("#pp-ptype", "肠镜");
-  await page.selectOption("#pp-panes", "普通");
+  await page.fill("#pdate", "2027-06-10");
+  await page.selectOption("#ptype", "肠镜");
+  await page.selectOption("#panes", "普通");
   await page.locator('[data-tool-run="run-prep"]').click();
   await ackIfModal(page);
   await page.waitForSelector(".plan-headline", { timeout: 8000 });
@@ -155,18 +155,18 @@ async function prepFlow(page) {
     JSON.stringify(fs)
   );
 
-  await page.fill("#pp-pdate", "");
+  await page.fill("#pdate", "");
   await page.locator('[data-tool-run="run-prep"]').click();
   const err1 = ((await page.locator(".result-zone .err").textContent().catch(() => "")) ?? "").trim();
   check("prep: 空日期明确报错", err1.includes("请先"), err1.slice(0, 40));
 
-  await page.fill("#pp-pdate", "2027-02-30");
+  await page.fill("#pdate", "2027-02-30");
   await page.locator('[data-tool-run="run-prep"]').click();
   const err2 = ((await page.locator(".result-zone .err").textContent().catch(() => "")) ?? "").trim();
   check("prep: 非法日期明确报错", err2.includes("格式"), err2.slice(0, 40));
 
-  await page.fill("#pp-pdate", "2027-06-10");
-  await page.selectOption("#pp-panes", "无痛");
+  await page.fill("#pdate", "2027-06-10");
+  await page.selectOption("#panes", "无痛");
   await page.locator('[data-tool-run="run-prep"]').click();
   await page.waitForSelector(".alert-note", { timeout: 8000 });
   check("prep: 无痛麻醉提醒出现", true, "alert-note visible");
@@ -189,8 +189,8 @@ async function hpFlow(page) {
   ];
   let acked = false;
   for (const [plan, drug, weeks] of rules) {
-    await page.selectOption("#hp-hplan", plan);
-    await page.selectOption("#hp-hdrug", drug);
+    await page.selectOption("#hplan", plan);
+    await page.selectOption("#hdrug", drug);
     await page.locator('[data-tool-run="run-med"]').click();
     if (!acked) acked = await ackIfModal(page);
     await page.waitForSelector(".hp-interval", { timeout: 8000 });
@@ -200,11 +200,11 @@ async function hpFlow(page) {
     const note = ((await page.locator(".plan-note").textContent().catch(() => "")) ?? "").trim();
     check(`hp: ${drug} 计划说明可见`, note.length > 0, note.slice(0, 30));
   }
-  await page.selectOption("#hp-hplan", "");
+  await page.selectOption("#hplan", "");
   await page.locator('[data-tool-run="run-med"]').click();
   const err = ((await page.locator(".result-zone .err").textContent().catch(() => "")) ?? "").trim();
   check("hp: 未选计划明确报错", err.includes("请先"), err.slice(0, 30));
-  await page.selectOption("#hp-hplan", "尿素呼气试验");
+  await page.selectOption("#hplan", "尿素呼气试验");
   await page.locator('[data-tool-run="run-med"]').click();
   await page.waitForSelector(".hp-interval", { timeout: 8000 });
   await page.locator(".result button.quiet").click();
@@ -223,9 +223,9 @@ async function journalFlow(page, outDir) {
     ["2026-11-08", "1型：颗粒硬块", "坚果偏多"],
   ];
   for (const [d, br, diet] of entries) {
-    await page.fill("#gj-ddate", d);
-    await page.selectOption("#gj-dbr", br);
-    await page.fill("#gj-ddiet", diet);
+    await page.fill("#ddate", d);
+    await page.selectOption("#dbr", br);
+    await page.fill("#ddiet", diet);
     await page.locator('[data-tool-run="run-diary"]').click();
     if (!acked) acked = await ackIfModal(page);
     await page.waitForSelector(".journal-row", { timeout: 8000 });
@@ -322,7 +322,7 @@ async function homeFlow(page) {
   await tabs.nth(0).click();
   await page.locator('form[data-tool="prep-plan"]').waitFor({ timeout: 5000 });
   check("home: 面板随标签切换", true, "prep/hp/journal");
-  await page.fill("#pp-pdate", "2027-09-01");
+  await page.fill("#pdate", "2027-09-01");
   await page.locator('[data-tool-run="run-prep"]').click();
   await page.locator(".plan-headline").waitFor({ timeout: 8000 });
   const times = await page.$$eval(".dayrail .dayrow time", (els) =>
@@ -367,7 +367,7 @@ async function phoneFlow(browser) {
   check("phone: 菜单导航可达", page.url().endsWith("/pricing/"), "");
   await page.goto(BASE + "/tools/colonoscopy-prep/", { waitUntil: "domcontentloaded" });
   await page.locator('form[data-tool="prep-plan"]').waitFor({ timeout: 15000 });
-  await page.fill("#pp-pdate", "2027-03-15");
+  await page.fill("#pdate", "2027-03-15");
   await page.locator('[data-tool-run="run-prep"]').click();
   await ackIfModal(page);
   await page.locator(".plan-headline").waitFor({ timeout: 8000 });

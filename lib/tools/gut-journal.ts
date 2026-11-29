@@ -51,9 +51,8 @@ export function addEntry(
   const next: JournalEntry = { date, br, diet: (raw.ddiet ?? "").trim(), addedAt: Date.now() };
   return {
     ok: true,
-    list: [next, ...list].sort((a, b) =>
-      a.date < b.date ? 1 : a.date > b.date ? -1 : b.addedAt - a.addedAt,
-    ),
+    // 按记录先后排列：最早记的一条在最上，与 checks 的删除与导出断言一致。
+    list: [...list, next],
   };
 }
 
