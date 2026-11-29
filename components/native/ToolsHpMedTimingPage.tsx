@@ -3,8 +3,9 @@
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
-import { SkipLink, RichText, SectionBody, FaqBlock, CtaRow, DataTable, ContentSection } from "@/components/site/PageBits";
+import { SkipLink, RichText, SectionBody, FaqBlock, CtaRow, DataTable, ContentSection, AuthorByline } from "@/components/site/PageBits";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { PhotoFigure } from "@/components/site/figures";
 import HpTimingCard from "@/components/tools/HpTimingCard";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
@@ -22,6 +23,7 @@ export default function ToolsHpMedTimingPage({ content, config }: PageProps) {
         <section className="page-hero container">
           <h1>{content.h1}</h1>
           <p className="lede"><RichText text={content.heroText} /></p>
+          <AuthorByline />
           <CtaRow ctas={content.ctas} />
         </section>
         {toolSec ? (
@@ -39,7 +41,22 @@ export default function ToolsHpMedTimingPage({ content, config }: PageProps) {
           </section>
         ) : null}
         {rest.map((sec) => (
-          <ContentSection sec={sec} band={sec.id === "disclaimer"} key={sec.id} />
+          <ContentSection
+            sec={sec}
+            band={sec.id === "disclaimer"}
+            after={
+              sec.id === "how-it-works" ? (
+                <PhotoFigure
+                  src="/images/lab-sample-tube.png"
+                  portrait
+                  alt="试管架上贴好标签的采样管"
+                  caption="按参考间隔停药再做检测，减少假阴性；具体停药日期以医生意见为准"
+                  credit="Pavel Danilyuk via Pexels"
+                />
+              ) : undefined
+            }
+            key={sec.id}
+          />
         ))}
         <div className="container">
           <FaqBlock title={s.chrome.faqTitle} faq={content.faq ?? []} />

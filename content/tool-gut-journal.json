@@ -168,6 +168,11 @@
         "@type": "SoftwareApplication",
         "name": "排便日记与布里斯托大便分类记录工具",
         "applicationCategory": "HealthApplication",
+    "author": {
+      "@type": "Person",
+      "name": "何亮",
+      "jobTitle": "医师"
+    },
         "operatingSystem": "Web",
         "url": "https://weichangbaoweizhang.com/tools/gut-journal/",
         "offers": {

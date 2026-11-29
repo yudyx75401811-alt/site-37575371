@@ -1,11 +1,11 @@
-// 肠镜准备清单工具页：页头 → 工具（左说明 + 右准备卡，与首页同一组件、同一 DOM 契约）→
-// 三步说明（附按工具同一套规则画出的清单示例表）→ 工具边界 → 红旗警示带（≥2 条条目成表格）→ FAQ。
+// 肠镜准备清单工具页：页头（含撰稿人署名）→ 工具（左说明 + 右准备卡，与首页同一组件、同一 DOM 契约）→
+// 三步说明 + 检查前 3 天/1 天/当天时间表（配清肠量杯实photo）→ 工具边界 → 红旗警示带（≥2 条条目成表格）→ 参考资料 → FAQ。
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
-import { SkipLink, RichText, SectionBody, FaqBlock, CtaRow, ContentSection } from "@/components/site/PageBits";
+import { SkipLink, RichText, SectionBody, FaqBlock, CtaRow, ContentSection, AuthorByline } from "@/components/site/PageBits";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { PrepSampleTable } from "@/components/site/figures";
+import { PhotoFigure } from "@/components/site/figures";
 import PrepPlanCard from "@/components/tools/PrepPlanCard";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
@@ -24,6 +24,7 @@ export default function ToolsColonoscopyPrepPage({ content, config }: PageProps)
         <section className="page-hero container">
           <h1>{content.h1}</h1>
           <p className="lede"><RichText text={content.heroText} /></p>
+          <AuthorByline />
           <CtaRow ctas={content.ctas} />
         </section>
         {toolSec ? (
@@ -39,7 +40,20 @@ export default function ToolsColonoscopyPrepPage({ content, config }: PageProps)
             </div>
           </section>
         ) : null}
-        {howSec ? <ContentSection sec={howSec} lead={<PrepSampleTable s={s} />} /> : null}
+        {howSec ? (
+          <ContentSection
+            sec={howSec}
+            after={
+              <PhotoFigure
+                src="/images/prep-solution-jug.png"
+                portrait
+                alt="桌上量杯里的清肠溶液"
+                caption="清肠剂按医院方案分次喝完；工具只排时间表，剂量以医嘱为准"
+                credit="Darina Belonogova via Pexels"
+              />
+            }
+          />
+        ) : null}
         {rest.map((sec) => (
           <ContentSection sec={sec} band={sec.id === "disclaimer"} key={sec.id} />
         ))}

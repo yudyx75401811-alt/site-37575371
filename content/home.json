@@ -114,6 +114,20 @@
           "@type": "Organization",
           "name": "胃肠道健康知识"
         }
+      },
+      {
+        "@type": "WebPage",
+        "name": "胃肠道健康知识：就医准备工具与循证科普",
+        "url": "https://weichangbaoweizhang.com/",
+        "author": {
+          "@type": "Person",
+          "name": "何亮",
+          "jobTitle": "医师"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "胃肠道健康知识"
+        }
       }
     ]
   }

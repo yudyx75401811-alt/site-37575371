@@ -11,14 +11,19 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-11-28 · 平台真实使用（real-use/e2e）的工具面选择器是 .capability[data-operation], [data-capability][data-operation]：每个工具面元素必须同时带 data-capability 与 data-operation 两属性，只补一个或用别的属性无效。 — why: run_3a8adffc-360-infra-qa：工具功能全可用但 / 上 [data-capability] 数为 0，D01–D03 全部被卡；QA 明确指出只补一个属性不够。 (from run_3a8adffc-360-infra-qa)
 
 ## Product decisions
+- 2026-11-28 · Maker chose build: 上线门槛的全部阻断项在本版本修复并可在真实浏览器回放：①首页 / 与各工具页的 prep-plan、hp-timing、gut-journal 三个工具面元素同时带 data-capability 与 data-operation 两属性（平台选择器 .capability[data-operation], [data — why: QA run_3a8adffc-360-infra-qa 全部 12 个阻断项（D01–D03 工具面标记缺失、首页闭环超一屏、刷新后清单不渲染、定价页零购买控件）与差异化核查的 2 个 missing（面诊摘要导出下载失败、医师核准块缺席）都定位在已建成页面的前端代码层：PrepPlanCard.tsx 的 useEffect 不重算 plan、工具面元素缺 data-capability+data-operation、首页 hero 纵向布局未按 1440/390 实测压 (from run_3a8adffc-360-infra-qa)
+- 2026-11-28 · 定价页每张付费卡（随访版月付/年付）都要渲染真实购买按钮（data-shipsite-checkout，href=/api/pay/checkout?plan=<tier>），按钮旁注明 ¥25/月自动续费与退款取消方式链接；支付平台未接通时按钮显示明确的「支付尚未开通」状态，而不是整页没有购买入口。 — why: QA page.pricing.buy-cta：全页购买类元素为 0，D04 链路从第一步就断；owner-accounts 规定购买控件必须走站点自己的 /api/pay/ 路由。 (from run_3a8adffc-360-infra-qa)
 - 2026-11-28 · 首页手机端（≤900px）首屏顺序是 h1 → 准备卡 → 导语 → 13px 小字：桌面是左 5 栏文字 / 右 7 栏准备卡的双栏，手机上必须把准备卡提到导语之前，否则 390×844 下主按钮会掉到屏幕中线以下。 — why: 平台原则 P4 与 QA 的「手机首屏能看到工具、主按钮在上半屏」是阻断项；按当前字号实算，导语留在卡上会把主按钮推到约 560px。 (from run_78f43078-43a-design)
 - 2026-11-28 · 首页首屏不放任何照片：首屏只有标题块 + 准备卡（三段任务切换、日期/类型/麻醉三个字段、一个琥珀主按钮）与按钮按下后浮现的竖排日程轨；场景照只出现在首屏以下与内页。 — why: 工具优先（P2/P4）：1440×900 一屏内要放下输入、主按钮与结果；日程轨由代码绘制，替代了产品截图与装饰图。 (from run_78f43078-43a-design)
 
 ## Open issues
-- 2026-11-28 · 首页草稿已存但从未被浏览器画出来：本轮及前两轮共 12 次 render_draft 全部返回 site_browser_busy:no_free_browser，构建阶段必须自己在 1440 与 390 宽实测首屏（主按钮在手机上半屏、未输入前无结果占位、日程轨不撑出屏幕）。 — why: 设计阶段的浏览器池持续被占，实测数据缺失；草稿经 self_check_draft 源检零缺陷，但仍需真实渲染核对。 (from run_78f43078-43a-design)
+- 2026-11-29 · QA keeps finding: jtbd-e2e:no-tool-route-completed-a-real-browser-action — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_18289ba9-092-infra-qa)
+- 2026-11-29 · QA keeps finding: real-use-run:prep-plan: no tool surface [data-capability="prep-plan"] on /, in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_18289ba9-092-infra-qa)
 
 ## Lessons
+- 2026-11-28 · 从 localStorage 恢复工具输入时，必须同步重建并渲染结果（如 PrepPlanCard 恢复 last 后用 buildPrepPlan 重算 setPlan），只恢复表单 state 不算恢复。 — why: QA page.tools-colonoscopy-prep.job：刷新后 plan state 保持 null、rows=0，页面「下次打开页面还在」的承诺失守。 (from run_3a8adffc-360-infra-qa)
+- 2026-11-28 · 首页首屏验收阈值（真实浏览器实测为准）：1440x900 下输入表单、主按钮与生成后结果首行必须全部落在 900px 内；390 宽手机上主按钮顶边 y<422（上半屏）。压缩 hero 或把结果区移近表单来满足，不许让访客生成后滚动才看到结果。 — why: run_3a8adffc-360-infra-qa 实测：表单 y=642、结果首行 y=930>900、手机主按钮 y=535>422，全部判为阻断。 (from run_3a8adffc-360-infra-qa)
 - 2026-11-28 · 配色锁死为墨青 #143138 底 / #1b3a41 卡面 / #22474f 警示带 + 琥珀 #e2a33c 主色 + 薄荷 #9ed7c8 辅助，字体只有一个 Noto Sans SC 字族（标题靠字号与 700 字重分层）。 — why: 同工作区的另一站已用 Noto Serif SC + 深松绿 #0f2a23，两站并排不能像一个品牌；医疗站的白底蓝调也要避开。 (from run_78f43078-43a-design)

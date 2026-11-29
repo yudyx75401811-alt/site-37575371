@@ -91,7 +91,7 @@
     {
       "id": "how-it-works",
       "title": "四步得到停药参考",
-      "body": "从选检测到拿到可以带去医院的一页说明，只需要四步，全程不联网。",
+      "body": "从选检测到拿到可以带去医院的一页说明，只需要四步；间隔规则依据[1](https://www.sinomed.ac.cn/article.do?ui=2022385606)与[2](https://doi.org/10.1136/gutjnl-2022-327745)等公开共识，全程不联网。",
       "steps": [
         {
           "title": "第一步：选择检测方式",
@@ -146,6 +146,33 @@
         {
           "title": "停药期间症状加重",
           "body": "停用抑酸药物后反酸、胃痛可能短暂加重，这是常见现象；若症状明显影响生活，请提前联系开药的医生，不要自行恢复服药或改量。"
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "参考资料",
+      "body": "本页的间隔规则整理自以下共识与权威机构资料，条目均可点开核对原文；你的实际停药安排以医生意见为准。",
+      "references": [
+        {
+          "label": "中华医学会消化病学分会幽门螺杆菌学组．第六次全国幽门螺杆菌感染处理共识报告（非根除治疗部分）．中华消化杂志, 2022, 42(5).",
+          "url": "https://www.sinomed.ac.cn/article.do?ui=2022385606",
+          "note": "国内共识（中国生物医学文献服务系统收录页）"
+        },
+        {
+          "label": "Malfertheiner P, Link A, Selgrad M, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut, 2022, 71(9): 1724-1762.",
+          "url": "https://doi.org/10.1136/gutjnl-2022-327745",
+          "note": "Maastricht VI/Florence 共识报告"
+        },
+        {
+          "label": "MedlinePlus. Helicobacter pylori infections.",
+          "url": "https://medlineplus.gov/helicobacterpyloriinfections.html",
+          "note": "美国国立医学图书馆专题页"
+        },
+        {
+          "label": "MedlinePlus. Helicobacter pylori (H. pylori) tests.",
+          "url": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/",
+          "note": "检测前停药准备说明"
         }
       ]
     }

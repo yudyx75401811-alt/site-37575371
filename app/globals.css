@@ -725,21 +725,29 @@
   margin-top: var(--space-section);
 }
 .sec > h2 {
-  margin: 0 0 var(--space-group);
+  margin: 0 auto var(--space-group);
   font-size: var(--step-4);
+  max-width: min(52em, 850px);
+}
+/* 正文统一居中阅读栏：1440 下约 830px ≈ 50–55 字/行；标题与正文同栏、左右留白对称，
+   不再出现「正文占左半栏、右侧整列空白」。 */
+.sec > .sec-body {
+  max-width: min(52em, 850px);
+  margin-inline: auto;
 }
 .sec-body {
   min-width: 0;
 }
 .sec-narrow {
-  max-width: 40em;
+  max-width: min(52em, 850px);
+  margin-inline: auto;
 }
 .home-body .sec:first-child {
   margin-top: clamp(8px, 2vw, 20px);
 }
 .sec-body .prose {
   margin-bottom: var(--space-group);
-  max-width: 38em;
+  max-width: none;
 }
 .band-warn .prose {
   max-width: 38em;
@@ -780,7 +788,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 36em;
+  max-width: none;
 }
 .items-list .item h3 {
   font-size: var(--step-3);
@@ -799,7 +807,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 36em;
+  max-width: none;
 }
 .steps li {
   background: var(--surface);
@@ -823,7 +831,7 @@
 .band-warn {
   background: var(--surface-2);
   border-radius: 0;
-  padding: clamp(24px, 3.4vw, 44px) calc(clamp(16px, 4vw, 32px) + max(0px, (100% - 1200px) / 2));
+  padding: clamp(24px, 3.4vw, 44px) calc(clamp(20px, 4.45vw, 64px) + max(0px, (100% - 1200px) / 2));
 }
 .band-warn h2 {
   margin-top: 0;
@@ -840,7 +848,8 @@
 /* —— FAQ：居中阅读栏，标题与条目同栏 —— */
 .faq {
   margin-top: var(--space-section);
-  max-width: 40em;
+  max-width: min(52em, 850px);
+  margin-inline: auto;
 }
 .faq h2 {
   font-size: var(--step-4);
@@ -899,6 +908,7 @@
 }
 .tool-intro-narrow {
   max-width: 52em;
+  margin-inline: auto;
 }
 .tool-card-col {
   min-width: 0;
@@ -1164,4 +1174,83 @@ main figcaption a {
 .footer-grid a {
   display: inline-block;
   padding: 12px 0;
+}
+
+/* —— 撰稿人署名 / 实景配图 / 文末参考文献（素材计划与页面一一对应）—— */
+.doc-byline {
+  margin: 10px 0 0;
+  font-size: var(--step-1);
+  color: var(--text-quiet);
+}
+.doc-byline strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.byline-sep {
+  margin: 0 6px;
+}
+.article-end-byline {
+  margin-top: var(--space-section);
+}
+.home-banner {
+  margin-top: var(--space-section);
+}
+.home-banner .doc-byline {
+  margin-bottom: var(--space-group);
+}
+.photo-fig {
+  margin: var(--space-group) 0 0;
+}
+.photo-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.photo-fig--portrait img {
+  max-width: 420px;
+  margin-inline: auto;
+}
+.photo-fig figcaption {
+  margin-top: 8px;
+  font-size: var(--step-1);
+  color: var(--text-quiet);
+}
+.refs {
+  margin: var(--space-group) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ref;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--step-2);
+}
+.refs li {
+  counter-increment: ref;
+  position: relative;
+  padding-left: 2.4em;
+}
+.refs li::before {
+  content: "[" counter(ref) "]";
+  position: absolute;
+  left: 0;
+  color: var(--text);
+}
+.refs a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ref-note {
+  color: var(--text-quiet);
+}
+sup.cite {
+  font-size: 0.72em;
+  line-height: 1;
+  margin: 0 1px;
+}
+sup.cite a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

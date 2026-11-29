@@ -8,6 +8,7 @@ import type { PageContent, Route } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { SkipLink, RichText, SectionBody, FaqBlock, CtaRow, DataTable, ContentSection } from "@/components/site/PageBits";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { PhotoFigure } from "@/components/site/figures";
 import PlanActions from "@/components/native/PlanActions";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
@@ -67,7 +68,20 @@ export default function PricingPage({ content, config }: PageProps) {
           </section>
         ) : null}
         {rest.map((sec) => (
-          <ContentSection sec={sec} key={sec.id} />
+          <ContentSection
+            sec={sec}
+            after={
+              sec.id === "trust" ? (
+                <PhotoFigure
+                  src="/images/family-kitchen.png"
+                  alt="家长与孩子在厨房一起揉面团"
+                  caption="随访版的家庭档案按最多 8 位家庭成员的共同记录设计，支付开通前暂不可购"
+                  credit="Arina Krasnikova via Pexels"
+                />
+              ) : undefined
+            }
+            key={sec.id}
+          />
         ))}
         <div className="container">
           <FaqBlock title={s.chrome.faqTitle} faq={content.faq ?? []} />

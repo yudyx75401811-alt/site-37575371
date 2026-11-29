@@ -15,6 +15,20 @@ export function SkipLink({ label, target = "main" }: { label: string; target?: s
 }
 
 // 批准稿正文里的 [文字](链接) 渲染成真链接；站外链接新窗口打开，站内链接走站内路由。
+// 真实撰稿人署名：页面署名与结构化数据 author（Person 何亮医师）一致；发布方仍是机构。
+// 站内既有的医师身份写法是「何亮医师」（核准块、执业信息页），此处沿用，不新造资质。
+export function AuthorByline({ className }: { className?: string }) {
+  return (
+    <p className={className ? `doc-byline ${className}` : "doc-byline"}>
+      撰稿：<strong>何亮医师</strong>
+      <span className="byline-sep" aria-hidden="true">
+        ·
+      </span>
+      发布：胃肠道健康知识
+    </p>
+  );
+}
+
 export function RichText({ text }: { text: string }): ReactNode {
   const parts = text.split(/(\[[^\]]*\]\([^)]*\))/g);
   return (
@@ -23,6 +37,16 @@ export function RichText({ text }: { text: string }): ReactNode {
         const m = /^\[([^\]]*)\]\(([^)]*)\)$/.exec(part);
         if (!m) return <span key={i}>{part}</span>;
         const href = m[2];
+        // [数字](链接) 是文末参考文献的角标：渲染成上标引注，点击打开原文。
+        if (/^\d{1,2}$/.test(m[1])) {
+          return (
+            <sup key={i} className="cite">
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                [{m[1]}]
+              </a>
+            </sup>
+          );
+        }
         if (/^https?:\/\//i.test(href)) {
           return (
             <a key={i} href={href} target="_blank" rel="noopener noreferrer">
@@ -113,12 +137,14 @@ export function SectionBody({
   sec,
   wide = false,
   lead,
+  after,
   itemsTable = false,
   bandCols,
 }: {
   sec: PageSection;
   wide?: boolean;
   lead?: ReactNode;
+  after?: ReactNode;
   itemsTable?: boolean;
   bandCols?: readonly string[];
 }) {
@@ -178,6 +204,19 @@ export function SectionBody({
         </ul>
       ) : null}
       {sec.table ? <DataTable table={sec.table} /> : null}
+      {sec.references?.length ? (
+        <ol className="refs">
+          {sec.references.map((r) => (
+            <li key={r.url}>
+              <a href={r.url} target="_blank" rel="noopener noreferrer">
+                {r.label}
+              </a>
+              {r.note ? <span className="ref-note">（{r.note}）</span> : null}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {after}
     </div>
   );
 }
@@ -188,10 +227,12 @@ export function ContentSection({
   sec,
   band = false,
   lead,
+  after,
 }: {
   sec: PageSection;
   band?: boolean;
   lead?: ReactNode;
+  after?: ReactNode;
 }) {
   if (band) {
     const s = uiStringsFor(config.language);
@@ -205,11 +246,11 @@ export function ContentSection({
       </div>
     );
   }
-  const narrow = !(sec.items?.length || sec.steps?.length || sec.table);
+  const narrow = !(sec.items?.length || sec.steps?.length || sec.table || sec.references?.length);
   return (
     <section className={`container sec${narrow ? " sec-narrow" : ""} sec-${sec.id}`} id={sec.id}>
       <h2>{sec.title}</h2>
-      <SectionBody sec={sec} lead={lead} />
+      <SectionBody sec={sec} lead={lead} after={after} />
     </section>
   );
 }

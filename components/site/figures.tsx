@@ -5,6 +5,7 @@
 import { Fragment } from "react";
 import { dayContent } from "@/lib/tools/prep-plan";
 import type { UiStrings } from "@/lib/ui-strings";
+import { imageDerivatives } from "@/lib/images";
 
 export function PrepMini({ s }: { s: UiStrings }) {
   const cells = [
@@ -119,6 +120,57 @@ export function PrepSampleTable({ s }: { s: UiStrings }) {
           </tbody>
         </table>
       </div>
+    </figure>
+  );
+}
+
+// 实景照片：素材计划（lib/site-config.json assetPlan）登记的 Pexels 图，
+// scripts/optimize-images.mjs 在构建前生成 AVIF/WebP 派生图，这里按宽/竖两种版式渲染，
+// 带 alt、图注与摄影署名；派生图缺失时回退原图（<img src=原图>）。
+export function PhotoFigure({
+  src,
+  alt,
+  caption,
+  credit,
+  portrait = false,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  credit?: string;
+  portrait?: boolean;
+  eager?: boolean;
+}) {
+  const pic = imageDerivatives(src);
+  return (
+    <figure className={portrait ? "photo-fig photo-fig--portrait" : "photo-fig"}>
+      <picture>
+        {pic?.sources.map((source) => (
+          <source
+            key={source.type}
+            type={source.type}
+            srcSet={source.srcSet}
+            sizes={
+              portrait ? "(min-width: 900px) 420px, calc(100vw - 40px)" : "(min-width: 900px) 850px, calc(100vw - 40px)"
+            }
+          />
+        ))}
+        <img
+          src={src}
+          alt={alt}
+          width={pic?.width}
+          height={pic?.height}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </picture>
+      {caption ? (
+        <figcaption>
+          {caption}
+          {credit ? <span className="photo-credit">（图：{credit}）</span> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

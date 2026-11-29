@@ -1623,14 +1623,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2173,9 +2165,17 @@
     }
   ],
   "footerNote": "本站科普内容由何亮医师核准，仅供健康科普与就医准备参考，不构成医学诊断、处方或治疗建议；文中提及的医院与互联网医院平台与本站无隶属或合作关系。出现呕血、黑便、持续剧烈腹痛、不明原因消瘦或吞咽困难，请立即线下急诊。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
   "analyticsTags": {
     "plausible": {
-      "script": "https://plausible.shipsolo.io/js/script.js",
+      "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "weichangbaoweizhang.com"
     }
   }
